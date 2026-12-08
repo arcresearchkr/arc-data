@@ -176,7 +176,7 @@ var gm='fs';
 root.querySelectorAll('.gm button').forEach(function(b){b.onclick=function(){sec=b.dataset.gm==='biz'?'biz':'fs';render()}});
 // 12/8 BK 오류 신고 버튼: 페이지 안 아임웹 입력폼(숨김)에 '종목(코드) 탭'을 채워 SITE_FORM.submit 으로 보냄 (새로고침 없음)
 var RPT={},TABN={biz:'사업요약',fs:'재무제표',iv:'투자지표',disc:'최근 공시'};
-(function(){var f=document.querySelector('form[id^="addForm"]');if(!f)return;var w=f.closest('[doz_type="widget"]')||f;var r=w.closest('[doz_type="row"]');((r&&!r.contains(root))?r:w).style.display='none'})();
+(function(){var f=document.querySelector('form[id^="addForm"]');if(!f)return;var w=f.closest('[doz_type="widget"]')||f;var r=w.closest('[doz_type="row"]');((r&&!r.contains(root))?r:w).style.setProperty('display','none','important')})();   // 아임웹 CSS 가 !important 로 덮어서
 function rptSync(){var b=document.getElementById('fs-rpt');if(!b)return;var f=document.querySelector('form[id^="addForm"]');b.style.display=(cur&&f&&window.SITE_FORM)?'':'none';var done=cur&&RPT[cur.c];document.getElementById('fs-rptb').disabled=!!done;document.getElementById('fs-rptm').textContent=done?'접수되었습니다. 확인 후 수정하겠습니다.':''}
 document.getElementById('fs-rptb').onclick=function(){
  var f=document.querySelector('form[id^="addForm"]');if(!cur||!f||!window.SITE_FORM)return;
