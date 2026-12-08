@@ -171,7 +171,7 @@ var root=document.getElementById('arc-fs');
 var gm='fs';
 // 12/8 BK: 사업분석을 아래 탭 맨 앞으로. 위 메뉴는 그 탭으로 옮겨 가는 버튼
 root.querySelectorAll('.gm button').forEach(function(b){b.onclick=function(){sec=b.dataset.gm==='biz'?'biz':'fs';render()}});
-function syncGm(){gm=sec==='biz'?'biz':'fs';root.querySelectorAll('.gm button').forEach(function(x){x.classList.toggle('on',x.dataset.gm===gm)});document.getElementById('fs-h1').textContent=gm==='biz'?'기업 정보':'재무제표';document.getElementById('fs-src').style.display=gm==='biz'?'none':''}
+function syncGm(){gm=sec==='biz'?'biz':'fs';root.querySelectorAll('.gm button').forEach(function(x){x.classList.toggle('on',x.dataset.gm===gm)});document.getElementById('fs-h1').textContent=gm==='biz'?'기업정보':'재무제표';document.getElementById('fs-src').style.display=gm==='biz'?'none':''}
 var MKT=null,IDX=[],cur=null,sec='fs',mode='a',showAll=false,basis='c';
 var SLOTS=['var(--s1)','var(--s2)','var(--s3)','var(--s4)'];
 var AMT=[['rev','매출액'],['gp','매출총이익'],['op','영업이익'],['ni_own','지배순이익'],['ocf','영업현금흐름'],['capex','CAPEX'],['fcf','FCF'],['assets','자산총계'],['liab','부채총계'],['equity','자본총계'],['cash','현금']];
@@ -241,7 +241,7 @@ function render(){
  var D=basis==='s'?d.sep:d;
  var ytd=mode==='a'?withYtd(D):null;
  var s=ytd?ytd.d.a:D[mode];
- var st3='<div class="tabs sec">'+[['biz','기업 정보'],['fs','재무제표'],['iv','투자지표'],['disc','최근 공시']].map(function(x){return'<button data-s="'+x[0]+'" class="'+(sec===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div>';
+ var st3='<div class="tabs sec">'+[['biz','기업정보'],['fs','재무제표'],['iv','투자지표'],['disc','최근 공시']].map(function(x){return'<button data-s="'+x[0]+'" class="'+(sec===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div>';
  if(sec==='biz'){$('#fs-main').innerHTML=top(d,st3)+'<div id="fs-biz"><div class="empty">불러오는 중</div></div>';bind();bizRender(d);return}   // 12/8 BK: 사업분석 탭
  var hc=hasCons(d.a)||hasCons(d.q);   // 12/5 BK: 연결이 없는 회사는 연결 버튼을 끄고 별도만 켜 둠
  var bt=d.sep?'<div class="tabs bs"><button data-b="c" class="'+(basis==='c'?'on':'')+'">연결</button><button data-b="s" class="'+(basis==='s'?'on':'')+'">별도</button></div>':
@@ -441,7 +441,7 @@ function bizRender(d){
  var el=$('#fs-biz');if(!el)return;
  var x=BIZ[d.c];
  if(x===undefined){(SRC.biz?Promise.resolve(SRC.biz[d.c]||null):getJSON(SRC.base+'biz/'+d.c+'.json').catch(function(){return null})).then(function(v){BIZ[d.c]=v;if(cur===d&&sec==='biz')bizRender(d)});return}
- if(!x){el.innerHTML='<div class="empty">기업 정보를 준비 중입니다</div>';return}
+ if(!x){el.innerHTML='<div class="empty">기업정보를 준비 중입니다</div>';return}
  // 12/6 BK 새 형식: 기업 개요, 주요 제품 및 서비스, 원재료와 가격, 매출 실적, 수주잔고(있으면)
  function nf(v,u,dc){if(v==null||v==='')return'';if(typeof v!=='number')return esc(v);return u==='조원'||dc?v.toFixed(1).replace(/\B(?=(\d{3})+(?!\d))/g,','):Math.round(v).toLocaleString('ko-KR')}
  function hasDec(T,ks){return T.some(function(r){return ks.some(function(k){return typeof r[k]==='number'&&r[k]%1!==0&&Math.abs(r[k])<1000})})}   // 표 안에 소수 있는 칸이 있으면 같은 칸 전부 소수 첫째 자리
