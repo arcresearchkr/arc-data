@@ -1,0 +1,718 @@
+<style>
+#arc-fs{--ink:#1a2a3a;--sub:#6b7684;--mute:#8a94a0;--line:#eef1f4;--bg2:#fafbfc;--up:#d6332f;--dn:#2563eb;
+ --s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;
+ margin:0;background:#fff;font-family:Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:var(--ink);word-break:keep-all;text-align:left!important;line-height:1.5;letter-spacing:normal}
+#arc-fs *{box-sizing:border-box;letter-spacing:normal}
+#arc-fs h1,#arc-fs h2,#arc-fs h3,#arc-fs p,#arc-fs div,#arc-fs span,#arc-fs b,#arc-fs td,#arc-fs th{text-align:inherit}
+#arc-fs .hd{background:#25282d;color:#fff;padding:40px 24px 28px}
+#arc-fs .in,#arc-fs .w{max-width:1100px;margin:0 auto}
+#arc-fs .hd h1{margin:0;font-size:32px;font-weight:600!important;color:#fff}
+#arc-fs .hd p{margin:10px 0 0;color:rgba(255,255,255,.75);font-size:14.5px}
+#arc-fs .w{padding:20px 16px 48px}
+#arc-fs .srch{position:relative;max-width:520px}
+#arc-fs .srch input{width:100%;box-sizing:border-box;font-size:17px;font-weight:600;padding:15px 16px 15px 48px;border:2px solid #25282d;border-radius:10px;outline:none;font-family:inherit;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%2325282d' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E") no-repeat 15px center;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+#arc-fs .srch input::placeholder{color:#8a94a0;font-weight:500}
+#arc-fs .srch input:focus{border-color:#2563eb;box-shadow:0 0 0 4px rgba(37,99,235,.15)}
+#arc-fs .sug{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:#fff;border:1px solid #d5dbe1;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.08);z-index:20;max-height:320px;overflow:auto;display:none}
+#arc-fs .sug div{padding:8px 14px;cursor:pointer;font-size:14.5px}#arc-fs .sug div span{display:block}#arc-fs .sug div small{display:block;font-size:12px;margin-top:1px}
+#arc-fs .sug div:hover,#arc-fs .sug div.on{background:var(--bg2)}
+#arc-fs .sug small{color:var(--mute)}
+#arc-fs .sug em{font-style:normal;color:#1a9e5b;font-weight:700}
+#arc-fs .top{display:block}
+#arc-fs .tl,#arc-fs .tm{min-width:0}
+#arc-fs .top:not(.has-o) .tl{max-width:680px}
+#arc-fs .top.has-o{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);column-gap:28px;align-items:start}
+#arc-fs .top.has-o .rt{grid-column:2;grid-row:2;min-width:0}#arc-fs .rt .shh:first-child{margin-top:-12px}#arc-fs .rt table.oht{border-top:2px solid #25282d}
+#arc-fs .top.has-o .th{grid-column:1/3;grid-row:1}#arc-fs .top.has-o .tl{grid-column:1;grid-row:2}#arc-fs .top.has-o .tm{grid-column:1/3;grid-row:3}   /* 12/5 BK: 재무제표 구간은 기본정보(왼쪽, 오른쪽 중 긴 쪽)가 끝난 뒤 시작 */
+#arc-fs .tm{margin-top:54px}
+#arc-fs .shh{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;font-size:13.5px}#arc-fs .shh small{color:var(--mute);font-size:11.5px}
+#arc-fs table.sh.shm{table-layout:fixed}#arc-fs table.sh.shm td{word-break:keep-all;overflow-wrap:break-word}#arc-fs table.sh.shm td small{display:inline-block;white-space:nowrap}
+#arc-fs table.sh{width:100%;margin-top:6px;font-size:13px;border-top:2px solid #25282d;border-collapse:collapse}
+#arc-fs table.sh th{background:var(--bg2);font-weight:600;text-align:center!important;padding:7px 10px;border-bottom:1px solid #e5e8eb}
+#arc-fs table.sh td{padding:7px 10px;border-bottom:1px solid #eef0f2;text-align:right!important}
+@media(max-width:640px){#arc-fs table.sh{font-size:12px}#arc-fs table.sh th,#arc-fs table.sh td{padding:6px 5px;white-space:normal}}
+#arc-fs table.sh td.n{text-align:left!important;white-space:normal}
+#arc-fs table.sh a.shx,#arc-fs table.sh a.ohx{color:inherit;text-decoration:none}
+#arc-fs table.sh .pm{display:inline-block;width:13px;height:13px;line-height:12px;text-align:center;border:1px solid #9aa1a9;border-radius:2px;font-size:11px;margin-right:6px;color:#555}
+#arc-fs table.sh tr.shs td{color:var(--sub);font-size:12px;background:var(--bg2);white-space:normal}
+#arc-fs table.sh tr.shs td.n{padding-left:29px}#arc-fs table.sh tr.shs small{color:var(--mute);font-size:11px;margin-left:5px}
+#arc-fs table.sh tr.shn td{text-align:left!important;color:var(--mute);font-size:11px}
+#arc-fs table td.yb,#arc-fs table th.yb{border-left:1px solid #c9ced4!important}
+#arc-fs table.info .oh small.cbw{color:#5b6670}
+#arc-fs .ohs{overflow-x:auto}
+#arc-fs table.oht{font-size:12.5px}#arc-fs table.oht th{white-space:nowrap;padding:6px 5px;line-height:1.3}#arc-fs table.oht td{padding:7px 5px;white-space:nowrap}
+#arc-fs table.oht tr.og td{font-weight:700;background:#fafbfc}#arc-fs table.oht tr.ot td{border-top:1px solid #9aa1a9}
+#arc-fs table.oht td.oi{padding-left:20px!important}#arc-fs table.oht td.oi small{display:block;white-space:nowrap;color:var(--mute);font-size:10.5px;margin:0}
+#arc-fs table.oht td.ow{white-space:normal;word-break:keep-all;overflow-wrap:anywhere;font-size:12px;color:var(--sub);line-height:1.35}
+#arc-fs table.ohf{table-layout:fixed;min-width:600px}#arc-fs table.ohf td,#arc-fs table.ohf th{overflow:hidden;text-overflow:ellipsis}#arc-fs table.ohf td.ow{overflow:visible}#arc-fs table.ohf th:first-child,#arc-fs table.ohf td:first-child{position:sticky;left:0;background:#fff;z-index:2;border-right:1px solid var(--line);box-shadow:3px 0 4px -2px rgba(0,0,0,.12)}#arc-fs table.ohf tr.og td:first-child{background:#fafbfc}#arc-fs table.ohf td.ohn{position:static;box-shadow:none;border-right:0}  /* 12/5 BK: 옆으로 밀 때 첫 열 고정 */  /* 12/5 BK: 인수자 맨 오른쪽, 토글해도 열 너비 고정, 긴 이름은 줄바꿈 */
+#arc-fs table.oht td.ohn{text-align:center!important;color:var(--mute);padding:14px 6px}
+#arc-fs p.kvn{margin:6px 0 0;color:var(--mute);font-size:11.5px}
+@media(min-width:600px) and (max-width:820px){#arc-fs .tl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);column-gap:22px;align-items:start;max-width:none!important}#arc-fs .tl1,#arc-fs .tl2{min-width:0}#arc-fs .tl2 .shh{margin-top:0}#arc-fs .tl1 .kv{grid-auto-flow:row;margin-top:26px}#arc-fs .tl1 .kv .kc{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 0;border-right:0;border-top:1px solid #eef0f2}#arc-fs .tl1 .kv .kc:first-child{border-top:0}#arc-fs .tl1 .kv i{margin:0;font-size:12px}#arc-fs .tl1 .kv i br{display:none}}  /* 12/5 BK: 폴더블 펼침, 태블릿은 주가와 주요주주를 한 줄에 */
+@media(max-width:820px){#arc-fs .top.has-o{display:block}#arc-fs .rt .shh:first-child{margin-top:26px}}  /* 좁은 화면: 오버행 제목이 위 주석과 겹치지 않게 */
+#arc-fs .kv{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin-top:14px;border-top:2px solid #25282d;border-bottom:1px solid #e5e8eb;font-size:13px}
+#arc-fs .kv .kc{padding:8px 12px 9px;border-right:1px solid #eef0f2}#arc-fs .kv .kc:first-child{padding-left:0}
+#arc-fs .kv .kc:last-child{border-right:0;margin-right:0}
+#arc-fs .kv i{display:block;font-style:normal;color:var(--mute);font-size:11.5px;margin-bottom:3px}
+#arc-fs .kv small{color:var(--mute);font-size:11.5px;margin-left:5px}
+#arc-fs .kv b{font-weight:700}
+#arc-fs .kv .kc.wide{flex-basis:100%;border-right:0;margin-right:0;border-top:1px solid #eef0f2}
+#arc-fs .kv .kc.wide>div>div{display:inline-block;margin-right:16px}
+@media(max-width:640px){#arc-fs .kv .kc{padding:7px 8px 8px}#arc-fs .kv i{font-size:11px}}
+#arc-fs table.info{margin-top:22px;font-size:13px;min-width:0;width:auto;max-width:520px;border-top:2px solid #25282d}
+#arc-fs table.info th,#arc-fs table.info td{text-align:left!important;white-space:normal;padding:6px 10px;vertical-align:top}
+#arc-fs table.info th{background:var(--bg2);white-space:nowrap}
+#arc-fs table.info small{color:var(--mute);font-size:11.5px;margin-left:6px}
+#arc-fs table.info b{font-weight:700}
+@media(max-width:640px){#arc-fs table.info{width:100%;max-width:none;margin-top:4px}}
+#arc-fs .co{margin:22px 0 6px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+#arc-fs .co h2{margin:0;font-size:24px;font-weight:700}
+#arc-fs .co span{color:var(--sub);font-size:15.5px}   /* 12/5 BK: 조금 더 크게 */
+#arc-fs .co span i.vb{font-style:normal;color:#d0d5db;margin:0 7px}   /* 12/5 BK: 세로 바 연하게 */
+#arc-fs .note{color:var(--mute);font-size:12.5px;margin:2px 0 0}
+#arc-fs .tabs.bs{margin-left:8px}
+#arc-fs .tabs.sec{display:flex;gap:26px;box-sizing:border-box;width:100%;margin:18px 0 0;border:0;border-bottom:1px solid #e3e7eb;border-radius:0;background:none;padding:0;overflow:visible}  /* 12/5 BK: 버튼 깔끔하게 - 큰 탭은 밑줄형 */
+#arc-fs .tabs.sec button{min-width:0;font-weight:600!important;padding:10px 2px 11px;font-size:15.5px;color:#9aa1a9;white-space:nowrap;background:none;border-radius:0;box-shadow:none;margin-bottom:-1px;border-bottom:2px solid transparent;transition:color .15s,border-color .15s}#arc-fs .tabs.sec button:hover{color:#25282d}
+#arc-fs .tabs.sec button.on,#arc-fs .tabs.sec button.on:focus{background:none;color:#25282d;border-bottom-color:#25282d;box-shadow:none!important;border-radius:0}#arc-fs button,#arc-fs a{-webkit-tap-highlight-color:transparent}#arc-fs button:focus,#arc-fs button:focus-visible,#arc-fs button:active,#arc-fs a:focus,#arc-fs a:focus-visible{outline:none!important;box-shadow:none}#arc-fs .tabs:not(.sec) button.on:focus{box-shadow:0 1px 2px rgba(20,25,30,.2)}#arc-fs button::-moz-focus-inner{border:0}  /* 12/5 BK: 누른 뒤 생기는 얇은 네모 선 없앰 */
+#arc-fs .row2{display:flex;flex-wrap:wrap;gap:0 8px}#arc-fs .row2 .tabs{margin-top:12px}#arc-fs .row2 .tabs.bs{margin-left:0}
+#arc-fs .th3{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:28px 0 8px}#arc-fs .th3 h3{margin:0}#arc-fs .th3 h3 small{font-size:12px;color:var(--mute);font-weight:500}
+#arc-fs button.det{border:1px solid #d5dbe1;background:#fff;border-radius:16px;padding:5px 12px;font-size:12.5px;cursor:pointer;font-family:inherit;color:var(--sub)}
+#arc-fs button.det.on{border-color:#25282d;color:#25282d;font-weight:600}
+#arc-fs table.dt td.l{font-size:12.5px;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere;overflow:hidden}
+#arc-fs table.dl{width:100%;margin-top:10px;border-top:2px solid #25282d;font-size:13.5px}
+#arc-fs table.dl th,#arc-fs table.dl td{text-align:left!important;white-space:normal;vertical-align:top}
+#arc-fs table.dl td:first-child{white-space:nowrap;color:var(--sub)}#arc-fs table.dl td.f{color:var(--sub);font-size:12.5px}
+#arc-fs table.dl a{color:var(--ink);text-decoration:none}#arc-fs table.dl a:hover{text-decoration:underline}#arc-fs table.dl small{color:var(--mute)}
+#arc-fs .ty{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:10px;background:var(--bg2);border:1px solid #e3e7ec;white-space:nowrap}
+#arc-fs .tyI{color:#2563eb;border-color:#c9d8fb}#arc-fs .tyB{color:#d6332f;border-color:#f3c9c8}#arc-fs .tyA{color:#25282d;border-color:#9aa1a9;font-weight:600}
+#arc-fs table.info .oh{margin-bottom:4px}#arc-fs table.info .oh small{display:block;margin-left:0}
+#arc-fs table.dl td.t{word-break:break-all;overflow-wrap:anywhere}#arc-fs table.dl tr.dsub td{padding-top:0;border-top:0;overflow-wrap:anywhere}#arc-fs table.dl tr.dsub a{display:inline-block;margin:0 10px 6px 0;font-size:12.5px;color:var(--sub);text-decoration:underline}#arc-fs table.dl small.dgn{white-space:nowrap}
+@media(max-width:640px){#arc-fs table.dl th:last-child,#arc-fs table.dl td.f{display:none}}
+#arc-fs tr.yoy td{font-size:12px;color:#8a94a0;padding-top:6px;padding-bottom:6px;vertical-align:middle}#arc-fs tr.yoy td.l{padding-left:22px}#arc-fs tr.yoy td.neg{color:var(--dn)}
+#arc-fs .tabs{display:inline-flex;gap:2px;padding:2px;background:#f1f3f5;border-radius:8px;margin:18px 0 0}  /* 작은 전환 버튼은 회색 바탕 + 흰 알약 */
+#arc-fs .tabs button{border:0;background:none;padding:4px 12px;font-size:12.5px;cursor:pointer;font-family:inherit;color:#7b848e;border-radius:7px;transition:background .15s,color .15s}#arc-fs .tabs button:hover{color:#25282d}
+#arc-fs .tabs button.on{background:#25282d;color:#fff;font-weight:600;box-shadow:0 1px 2px rgba(20,25,30,.2)}  /* 12/5 BK: 작게, 고른 것 눈에 띄게 */#arc-fs .tabs button:disabled{color:#c3c9cf;cursor:not-allowed}#arc-fs .tabs button:disabled:hover{color:#c3c9cf}
+#arc-fs h3{font-size:17px;font-weight:800!important;margin:28px 0 8px}
+#arc-fs .chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+#arc-fs .chips .lab{font-size:12.5px;color:var(--mute);width:100%;margin-top:4px}
+#arc-fs .chip{border:1px solid #d5dbe1;background:#fff;border-radius:16px;padding:5px 12px;font-size:13px;cursor:pointer;font-family:inherit;color:var(--ink);display:inline-flex;align-items:center;gap:6px}
+#arc-fs .chip i{width:9px;height:9px;border-radius:2px;display:none}
+#arc-fs .chip.off{color:#b4bcc5;border-color:#e6eaee;cursor:default}#arc-fs td .na{color:#b4bcc5}
+#arc-fs .dchips{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}#arc-fs .dchips .chip{white-space:nowrap;flex:none;padding:5px 10px}
+#arc-fs .chip.on{border-color:#25282d;font-weight:600}
+#arc-fs .chip.on i{display:inline-block}
+#arc-fs .chart{position:relative;margin:10px 0 0}
+#arc-fs .chart svg{display:block}
+#arc-fs .chs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}#arc-fs .chs>div{min-width:0}@media(max-width:720px){#arc-fs .chs{grid-template-columns:minmax(0,1fr);gap:4px}}
+#arc-fs .cya{position:absolute;left:0;top:0;background:#fff;z-index:2}#arc-fs .cya.cyr{left:auto;right:0}#arc-fs .csc{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}  /* 12/5 BK: 차트 줄이고 좌우 스크롤, 세로축은 고정 */
+#arc-fs .lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--sub);margin:6px 0 2px}
+#arc-fs .lg span{display:inline-flex;align-items:center;gap:5px}
+#arc-fs .lg i{width:10px;height:10px;border-radius:2px;display:inline-block}
+#arc-fs .lg i.ln{height:3px;border-radius:2px}
+#arc-fs .ctitle{font-size:13px;color:var(--sub);font-weight:600;margin:14px 0 0}
+#arc-fs .tip{position:absolute;pointer-events:none;background:#fff;border:1px solid #d5dbe1;border-radius:6px;padding:8px 10px;font-size:12.5px;box-shadow:0 4px 14px rgba(0,0,0,.1);display:none;z-index:10;white-space:nowrap}
+#arc-fs .tip b{display:block;margin-bottom:3px}
+#arc-fs .tip div{display:flex;gap:12px;justify-content:space-between}
+#arc-fs .tip i{width:8px;height:8px;border-radius:2px;display:inline-block;margin-right:5px}
+#arc-fs .tw{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;border-top:2px solid #25282d;margin-top:6px}
+#arc-fs table{border-collapse:collapse;font-size:13.5px;min-width:100%;font-variant-numeric:tabular-nums}
+#arc-fs th,#arc-fs td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right!important;white-space:nowrap}
+#arc-fs th{background:var(--bg2);font-weight:600;color:var(--sub);font-size:12.5px}
+#arc-fs td.l,#arc-fs th.l{text-align:left!important;position:sticky;left:0;background:#fff;z-index:2;min-width:118px;border-right:1px solid var(--line);box-shadow:3px 0 4px -2px rgba(0,0,0,.12)}
+#arc-fs th.l{background:var(--bg2)}
+#arc-fs tr.g td{background:var(--bg2);font-weight:700;color:var(--ink);font-size:12.5px;text-align:left!important}
+#arc-fs tr.g td.l{background:var(--bg2)}
+#arc-fs tr.k td{font-weight:600}
+#arc-fs td.neg{color:var(--dn)}
+#arc-fs td.pos{color:var(--up)}
+#arc-fs .more{margin:8px 0 0;font-size:13px;color:var(--sub);background:none;border:0;cursor:pointer;text-decoration:underline;font-family:inherit;padding:0}
+#arc-fs .src{color:var(--mute);font-size:12px;margin-top:22px;line-height:1.7}
+#arc-fs .empty{color:var(--mute);padding:40px 0;text-align:center}
+@media(max-width:640px){#arc-fs .hd{padding:28px 16px 22px}#arc-fs .hd h1{font-size:25px}#arc-fs table{font-size:12.5px}#arc-fs th,#arc-fs td{padding:6px 8px}#arc-fs td.l,#arc-fs th.l{min-width:96px}}
+#arc-fs .bzh{font-size:18px;font-weight:700;line-height:1.45;margin:40px 0 6px;padding-left:12px;border-left:4px solid #25282d}
+#arc-fs table.bz{width:100%;table-layout:fixed}#arc-fs table.bz td.l{white-space:normal;word-break:keep-all}
+#arc-fs .bzb{display:inline-block;width:calc(100% - 52px);height:8px;background:var(--line);border-radius:4px;vertical-align:middle;margin-right:6px;overflow:hidden}#arc-fs .bzb i{display:block;height:100%;background:var(--s1);border-radius:4px}
+#arc-fs table.bz td b{font-weight:600;display:inline-block;min-width:44px;text-align:right}#arc-fs tr.bzx td{color:var(--mute)}
+#arc-fs .bz4{font-size:14px;margin:14px 0 4px;color:var(--sub)}#arc-fs table.bzg{width:100%}#arc-fs table.bzg td.l{white-space:normal;word-break:keep-all}#arc-fs .th3 h3 small{font-weight:400;color:var(--mute);font-size:12px}
+#arc-fs dl.bzd{margin:8px 0 0;font-size:15px;line-height:1.6}#arc-fs dl.bzd dt{font-weight:700;margin-top:10px}#arc-fs dl.bzd dd{margin:2px 0 0 0;color:var(--ink)}
+@media(max-width:640px){#arc-fs dl.bzd{font-size:14px}}
+#arc-fs .bzs{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--line);color:var(--sub);white-space:nowrap}#arc-fs .bzs.on{background:#e8f0fd;color:#1d5fc2}
+#arc-fs ul.bzp{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.7}#arc-fs ul.bzp li{margin:4px 0}
+@media(max-width:640px){#arc-fs .bzh{font-size:16px;margin-top:28px}#arc-fs table.bz col:nth-child(2){width:auto}#arc-fs .bzb{display:none}#arc-fs ul.bzp{font-size:14px}}
+#arc-fs .gm{display:flex;gap:6px;margin:0 0 22px}   /* 12/6 BK: 상단 메뉴 (사업분석, 재무제표) */
+#arc-fs .gm button{font:inherit;font-size:15px;font-weight:600;color:rgba(255,255,255,.7);background:transparent;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:8px 18px;min-height:40px;cursor:pointer}
+#arc-fs .gm button:hover{color:#fff;border-color:rgba(255,255,255,.6)}
+#arc-fs .gm button.on{background:#fff;color:#25282d;border-color:#fff}
+#arc-fs .gm button:focus-visible{outline:2px solid #7fb2ff;outline-offset:2px}
+@media(max-width:640px){#arc-fs .gm{margin-bottom:16px}#arc-fs .gm button{font-size:14px;padding:7px 15px}}
+/* 12/8 BK: 머리글을 다른 페이지(수주 공시, 마켓데이터 등)와 같게. 화면 폭 꽉 채움, 사이트 머리글 투명, 같은 여백과 글자 크기 */
+#arc-fs{position:relative;width:100vw;max-width:none;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);box-sizing:border-box}
+#arc-fs a::after{content:none!important;display:none!important}
+#arc-fs .hd .in,#arc-fs .w{max-width:1240px;padding-left:15px;padding-right:15px}
+#arc-fs .hd{padding:150px 0 36px}#arc-fs .hd h1{font-size:32px;font-weight:600}
+@media(max-width:760px){#arc-fs .hd{padding:96px 0 28px}#arc-fs .hd h1{font-size:24px}#arc-fs .hd .in,#arc-fs .w{padding-left:16px;padding-right:16px}}
+#arc-fs .gm{margin:14px 0 0}   /* 제목을 다른 페이지와 같은 높이에 두고 메뉴 버튼은 설명 문장 자리로 */
+#doz_header_wrap{position:relative;z-index:20}#inline_header_normal ._section_bg_color{background-color:transparent!important}
+</style>
+<div id="arc-fs">
+ <div class="hd"><div class="in"><h1 id="fs-h1">재무제표</h1><nav class="gm"><button type="button" data-gm="biz">사업분석</button><button type="button" data-gm="fs" class="on">재무제표</button></nav></div></div>
+ <div class="w">
+  <div class="srch"><input id="fs-q" type="text" placeholder="회사명 또는 종목코드 검색" autocomplete="off"><div class="sug" id="fs-sug"></div></div>
+  <div id="fs-main"><div class="empty">회사를 검색해 주세요</div></div>
+  <div class="src" id="fs-src">자료: 각사 공시자료<br>ROE = 지배주주 순이익 ÷ 평균 지배주주 자본<br>FCF = 영업활동현금흐름 - 유형자산 취득</div>   <!-- 12/5 BK 문구 -->
+ </div>
+</div>
+<script>
+(function(){
+var SRC={"base": "https://raw.githubusercontent.com/arcresearchkr/arc-data/main/", "first": "005930"};
+var root=document.getElementById('arc-fs');
+var gm='fs';
+root.querySelectorAll('.gm button').forEach(function(b){b.onclick=function(){gm=b.dataset.gm;root.querySelectorAll('.gm button').forEach(function(x){x.classList.toggle('on',x===b)});document.getElementById('fs-h1').textContent=b.textContent;document.getElementById('fs-src').style.display=gm==='biz'?'none':'';render()}});
+var MKT=null,IDX=[],cur=null,sec='fs',mode='a',showAll=false,basis='c';
+var SLOTS=['var(--s1)','var(--s2)','var(--s3)','var(--s4)'];
+var AMT=[['rev','매출액'],['gp','매출총이익'],['op','영업이익'],['ni_own','지배순이익'],['ocf','영업현금흐름'],['capex','CAPEX'],['fcf','FCF'],['assets','자산총계'],['liab','부채총계'],['equity','자본총계'],['cash','현금']];
+var RAT=[['opm','영업이익률'],['npm','순이익률'],['gpm','매출총이익률'],['roe','ROE'],['debt','부채비율'],['revg','매출 증가율'],['opg','영업이익 증가율']];
+var NAME={};AMT.concat(RAT).forEach(function(x){NAME[x[0]]=x[1]});
+var sel={amt:{rev:0,op:1},rat:{opm:0},ivm:{per:0,pbr:1},ivr:{roe:0},ivw:{}},ivD=null;   // 12/5 BK: 주당 지표는 기본 해제
+var IVM=[['per','PER'],['pbr','PBR'],['pcr','PCR'],['psr','PSR'],['eve','EV/EBITDA']];
+var IVR=[['roe','ROE'],['roa','ROA'],['opm','영업이익률'],['npm','순이익률'],['debt','부채비율'],['eqr','자기자본비율'],['dy','배당수익률'],['dpr','배당성향'],['g_rev','매출액 증가율'],['g_op','영업이익 증가율']];
+var IVW=[['eps','EPS'],['bps','BPS'],['dps','DPS'],['cps','CPS'],['sps','SPS']];   // 12/5 BK: 주당 지표도
+var NAMEI={};IVM.concat(IVR,IVW).forEach(function(x){NAMEI[x[0]]=x[1]});
+var PCT={revg:1,opg:1,gpm:1,opm:1,npm:1,roe:1,debt:1,curr:1};
+
+function $(s){return root.querySelector(s)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function getJSON(u){return fetch(u,{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()})}
+function loadIdx(){return SRC.index?Promise.resolve(SRC.index):getJSON(SRC.base+'fs_index.json')}
+function loadCo(c){return SRC.co?Promise.resolve(SRC.co[c]):getJSON(SRC.base+'fs/'+c+'.json')}
+
+// 파생 항목 계산
+function series(d,m){
+ var s=d[m],v=s.v,n=s.p.length,o={};
+ function g(k){return v[k]||new Array(n).fill(null)}
+ for(var k in v)o[k]=v[k];
+ var ocf=g('ocf'),cx=g('capex');
+ o.fcf=ocf.map(function(x,i){return x==null?null:x-(cx[i]||0)});
+ function ratio(a,b,mul){a=g(a);b=g(b);return a.map(function(x,i){return(x==null||!b[i]||b[i]<=0)?null:x/b[i]*(mul||100)})}
+ o.gpm=ratio('gp','rev');o.opm=ratio('op','rev');o.npm=ratio('ni','rev');o.debt=ratio('liab','equity');o.curr=ratio('cur_assets','cur_liab');
+ var lag=m==='a'?1:4;
+ function grow(k){var a=g(k);return a.map(function(x,i){var p=a[i-lag];if(x==null||p==null||i<lag)return null;if(p<=0)return null;return(x/p-1)*100})}
+ function turn(k){var a=g(k);return a.map(function(x,i){var p=a[i-lag];if(x==null||p==null||i<lag)return null;if(p>0&&x>0)return null;if(p<=0&&x>0)return'흑전';if(p>0&&x<=0)return'적전';return'적지'})}
+ o.revg=grow('rev');o.opg=grow('op');o._opgT=turn('op');
+ var ni=g('ni_own'),eq=g('equity_own');
+ if(m==='a'){o.roe=ni.map(function(x,i){var e=eq[i],p=eq[i-1];if(x==null||e==null)return null;var av=p!=null?(e+p)/2:e;return av>0?x/av*100:null})}
+ else{o.roe=ni.map(function(x,i){if(i<3)return null;var s=0;for(var j=i-3;j<=i;j++){if(ni[j]==null)return null;s+=ni[j]}var e=eq[i],p=eq[i-4];if(e==null)return null;var av=p!=null?(e+p)/2:e;return av>0?s/av*100:null})}
+ return o;
+}
+function fmt(x,k){
+ if(x==null)return'';
+ if(typeof x==='string')return x;
+ if(PCT[k])return x.toFixed(1)+'%';
+ var a=Math.abs(x);return a>=100?Math.round(x).toLocaleString('ko-KR'):x.toLocaleString('ko-KR',{maximumFractionDigits:1});
+}
+
+// 연간 표 끝에 올해 분기 누적 열 (예: 3Q26 누적). 손익, 현금흐름은 분기 합, 재무상태는 최근 분기 말. 증가율은 전년 같은 기간 누적 대비, ROE 는 비움
+var FLOWK={rev:1,cogs:1,gp:1,sga:1,op:1,pbt:1,ni:1,ni_own:1,ocf:1,icf:1,fcf_fin:1,capex:1,div:1,f_insres:1,f_invres:1,f_opex:1,f_nii:1,f_ii:1,f_ie:1,f_nfi:1,f_fi:1,f_fe:1,f_ga:1,f_noi:1,f_noe:1,tax:1};   // 12/5 금융사 손익도 누적
+function withYtd(d){
+ var a=d.a,q=d.q;if(!a||!q||!q.p.length||!a.p.length)return null;
+ var ly=a.p[a.p.length-1],fq=function(p){return +p[0]},fy=function(p){return 2000+(+p.slice(2))};
+ var idx={};q.p.forEach(function(p,i){idx[fy(p)+'_'+fq(p)]=i});
+ var lp=q.p[q.p.length-1],y=fy(lp),k=fq(lp);
+ if(y!==ly+1||k<1||k>3)return null;
+ for(var j=1;j<=k;j++)if(!((y+'_'+j) in idx))return null;
+ function cum(it,yy){var v=q.v[it];if(!v)return null;var s=0;for(var j=1;j<=k;j++){var i=idx[yy+'_'+j];if(i==null||v[i]==null)return null;s+=v[i]}return Math.round(s*10)/10}
+ var na={p:a.p.concat([k+'Q'+String(y%100).padStart(2,'0')+' 누적']),b:a.b.concat([q.b[q.b.length-1]]),v:{}},prev={};
+ var keys={};Object.keys(a.v).concat(Object.keys(q.v)).forEach(function(x){keys[x]=1});
+ Object.keys(keys).forEach(function(it){
+  var av=a.v[it]||new Array(a.p.length).fill(null);
+  var x=FLOWK[it]?cum(it,y):(q.v[it]?q.v[it][q.p.length-1]:null);
+  na.v[it]=av.concat([x]);if(FLOWK[it])prev[it]=cum(it,y-1);
+ });
+ return {d:{a:na},prev:prev};
+}
+function render(){
+ var d=cur;if(!d)return;
+ if(gm==='biz'){$('#fs-main').innerHTML='<div class="top"><div class="th">'+head(d)+'</div></div><div id="fs-biz"><div class="empty">불러오는 중</div></div>';bind();bizRender(d);return}   // 12/6 BK: 상단 메뉴, 사업보고서 '사업의 내용' 요약
+ if(!d.sep)basis='c';
+ var D=basis==='s'?d.sep:d;
+ var ytd=mode==='a'?withYtd(D):null;
+ var s=ytd?ytd.d.a:D[mode];
+ var st3='<div class="tabs sec">'+[['fs','재무제표'],['iv','투자지표'],['disc','최근 공시']].map(function(x){return'<button data-s="'+x[0]+'" class="'+(sec===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div>';
+ var hc=hasCons(d.a)||hasCons(d.q);   // 12/5 BK: 연결이 없는 회사는 연결 버튼을 끄고 별도만 켜 둠
+ var bt=d.sep?'<div class="tabs bs"><button data-b="c" class="'+(basis==='c'?'on':'')+'">연결</button><button data-b="s" class="'+(basis==='s'?'on':'')+'">별도</button></div>':
+  '<div class="tabs bs"><button data-b="c" class="'+(hc?'on':'')+'"'+(hc?'':' disabled title="연결재무제표 없음"')+'>연결</button><button data-b="s" class="'+(hc?'':'on')+'"'+(hc?' disabled':'')+'>별도</button></div>';
+ var mt=st3+(sec==='disc'?'':'<div class="row2"><div class="tabs"><button data-m="a" class="'+(mode==='a'?'on':'')+'">연간</button><button data-m="q" class="'+(mode==='q'?'on':'')+'">분기</button></div>'+bt+'</div>');
+ if(sec==='disc'){$('#fs-main').innerHTML=top(d,mt)+'<div id="fs-disc"><div class="empty">불러오는 중</div></div>';bind();discRender(d);return}
+ if(!s||!s.p.length){$('#fs-main').innerHTML=top(d,mt)+'<div class="empty">자료가 없습니다</div>';bind();return}
+ var o=series(ytd?ytd.d:D,mode),n=s.p.length,st=0;
+ if(ytd){var L=n-1,pv=ytd.prev;
+  function g2(k){if(!o[k])return null;var x=o[k][L],p=pv[k];if(x==null||p==null||p<=0)return null;return(x/p-1)*100}
+  o.revg[L]=g2('rev');o.opg[L]=g2('op');
+  var x=o.op?o.op[L]:null,p=pv.op;o._opgT[L]=(x==null||p==null||(p>0&&x>0))?null:(p<=0&&x>0?'흑전':p>0&&x<=0?'적전':'적지');
+  o.roe[L]=null;
+ }
+ // YoY 증감률 (손익 5개 항목 밑칸). 연간은 전년, 분기는 전년 같은 분기, 누적 열은 전년 같은 기간 누적 대비
+ var YOY={rev:1,gp:1,op:1,ni:1,ni_own:1},yoy={},lag=mode==='a'?1:4;
+ var P0=mode==='a'&&D.a&&D.a.p0||{};   // 12/6: 첫해(2015) 증가율은 2015 사업보고서의 2014년(전기) 숫자로
+ Object.keys(YOY).forEach(function(k){var a=o[k];if(!a)return;yoy[k]=a.map(function(x,i){return yv(x,ytd&&i===n-1?ytd.prev[k]:(i<lag?(i===0&&P0[k]!=null?P0[k]:null):a[i-lag]),k!=='rev')})});
+ if(mode==='q'&&!showAll)st=Math.max(0,n-12);
+ var h=top(d,mt);
+ var nc=n-st,W1=innerWidth<640?104:150,WC=innerWidth<640?84:98;
+ var cg='<colgroup><col style="width:'+W1+'px">'+new Array(nc+1).join('<col>')+'</colgroup>';
+ function thead(unit){var t=cg+'<thead><tr><th class="l">'+unit+'</th>';
+  for(var i=st;i<n;i++)t+='<th>'+(mode==='a'?s.p[i]+(d.fye!==12&&typeof s.p[i]==='number'?'.'+(d.fye<10?'0':'')+d.fye:''):s.p[i])+(basis==='c'&&s.b[i]==='별도'&&hasCons(s)?'<sup>별도</sup>':'')+'</th>';
+  return t+'</tr></thead>'}
+ function table(title,rows,val,unit,extra,keep){
+  var body='';
+  // 12/8 BK: 투자지표는 숫자가 없어도 항목을 그대로 보여줌 (keep)
+  rows.forEach(function(r){var a=val(r[0]);if(!keep&&(!a||!a.some(function(x){return x!=null&&x!==''})))return;a=a||[];
+   body+='<tr'+(r[2]?' class="k"':'')+'><td class="l">'+r[1]+'</td>';
+   for(var i=st;i<n;i++){var x=a[i];body+='<td'+((typeof x==='number'&&x<0)||x==='적전'||x==='적지'||x==='적자'?' class="neg"':'')+'>'+(keep&&(x==null||x==='')?'<span class="na">-</span>':fmtU(x,r[3]||''))+'</td>'}
+   body+='</tr>';
+   if(yoy[r[0]]&&r[5]){body+='<tr class="yoy"><td class="l">YoY %</td>';for(var i=st;i<n;i++){var v=yoy[r[0]][i];body+='<td'+(typeof v==='number'&&v<0||v==='적전'||v==='적지'?' class="neg"':'')+'>'+(typeof v==='number'?(v>0?'+':'')+v.toFixed(1):(v||''))+'</td>'}body+='</tr>'}
+  });
+  if(!body)return'';
+  return'<div class="th3"><h3>'+title+'</h3>'+(extra||'')+'</div><div class="tw"><table style="table-layout:fixed;width:'+(W1+nc*WC)+'px">'+thead(unit)+'<tbody>'+body+'</tbody></table></div>';
+ }
+ var bu=(basis==='s'||!hasCons(s)?'별도':'연결');
+ if(sec==='fs'){
+  h+='<h3>차트</h3><div class="chips"><span class="lab">금액 (최대 4개)</span>'+chips(AMT,'amt',o)+'<span class="lab">비율 (최대 4개)</span>'+chips(RAT,'rat',o)+'</div>';
+  h+='<div class="chs"><div id="fs-c1"></div><div id="fs-c2"></div></div>';   // 12/5 BK: 금액, 비율 차트 한 줄
+  (d.fin?FSG.map(function(g,i){return FSGF[i]||g}):FSG).forEach(function(g){
+   var tg='<button class="det'+(det[g[0]]?' on':'')+'" data-det="'+g[0]+'">'+(det[g[0]]?'요약만 보기':'세부 항목 보기')+'</button>';
+   if(det[g[0]]){h+=detTable(g,d,s,st,n,thead(bu+', 억원'),W1,WC,nc,tg,ytd);return}
+   h+=table(g[1],g[2],function(k){return o[k]},bu+', 억원',tg);
+  });
+  if(mode==='q'&&n>12)h+='<button class="more" id="fs-more">'+(showAll?'최근 12분기만 보기':'전체 '+n+'분기 보기')+'</button>';
+  // 12/5 BK: 누적 열 설명 문구 제거
+ }else{
+  var iv=invest(d,D,s,o,ytd,n);ivD=iv;
+  // 12/5 BK: 투자지표에도 차트 (재무제표와 같은 방식). 왼쪽 배수, 오른쪽 비율
+  h+='<h3>차트</h3><div class="chips"><span class="lab">배수 (최대 4개)</span>'+chips(IVM,'ivm',iv,1)+'<span class="lab">비율 (최대 4개)</span>'+chips(IVR,'ivr',iv,1)+'<span class="lab">주당 지표 (최대 4개)</span>'+chips(IVW,'ivw',iv,1)+'</div>';
+  h+='<div class="chs"><div id="iv-c1"></div><div id="iv-c2"></div><div id="iv-c3"></div></div>';
+  IVG.forEach(function(g){h+=table(g[0],g[1],function(k){return k==='per'?iv.perT:iv[k]},bu,'',1)});
+  if(mode==='q'&&n>12)h+='<button class="more" id="fs-more">'+(showAll?'최근 12분기만 보기':'전체 '+n+'분기 보기')+'</button>';
+  // 12/5 BK: 투자지표 밑 계산 설명 문구 삭제
+ }
+ $('#fs-main').innerHTML=h;
+ // 표 여러 개 좌우 같이 움직이기: 손가락(마우스)이 올라간 표만 기준으로 (서로 되돌리며 버벅이지 않게)
+ var tws=root.querySelectorAll('#fs-main .tw'),act=null;
+ tws.forEach(function(tw){tw.scrollLeft=tw.scrollWidth;
+  ['touchstart','pointerdown','mouseenter','wheel'].forEach(function(e){tw.addEventListener(e,function(){act=tw},{passive:true})});
+  tw.onscroll=function(){if(act!==tw)return;var x=tw.scrollLeft;tws.forEach(function(o){if(o!==tw)o.scrollLeft=x})}});
+ bind();
+ root.querySelectorAll('.chip').forEach(function(b){b.onclick=function(){toggle(b.dataset.g,b.dataset.k)}});
+ root.querySelectorAll('button.det').forEach(function(b){b.onclick=function(){var g=b.dataset.det;det[g]=!det[g];if(det[g]&&!DET[d.c])loadDet(d.c);else render()}});
+ var mb=$('#fs-more');if(mb)mb.onclick=function(){showAll=!showAll;render()};
+ if(sec==='fs')drawCharts(o,s,st,n,ytd?n-1-st:-1);
+ else if(sec==='iv'&&ivD)drawIv(ivD,s,st,n,ytd?n-1-st:-1);
+}
+function yv(x,p,turn){if(x==null||p==null)return null;if(p>0){if(turn&&x<=0)return'적전';return(x/p-1)*100}if(!turn)return null;if(x>0)return'흑전';return p<0?'적지':null}
+function fmtU(x,u){
+ if(x==null||x==='')return'';if(typeof x==='string')return x;
+ if(u==='%')return x.toFixed(1);if(u==='배')return x.toFixed(2);if(u==='회')return x.toFixed(2);
+ if(u==='원')return Math.round(x).toLocaleString('ko-KR');
+ var a=Math.abs(x);return a>=100?Math.round(x).toLocaleString('ko-KR'):x.toLocaleString('ko-KR',{maximumFractionDigits:1});
+}
+// 재무제표 표 3개 (요약). [키, 이름, 굵게, 단위, -, YoY 밑칸]
+var FSG=[
+ ['pl','손익계산서',[['rev','매출액',1,'',0,1],['cogs','매출원가'],['gp','매출총이익',0,'',0,1],['sga','판매비와관리비'],['op','영업이익',1,'',0,1],['pbt','세전이익'],['ni','순이익',0,'',0,1],['ni_own','지배주주 순이익',1,'',0,1]]],
+ ['bs','재무상태표',[['assets','자산총계',1],['cur_assets','유동자산'],['cash','현금및현금성자산'],['inv','재고자산'],['ppe','유형자산'],['liab','부채총계',1],['cur_liab','유동부채'],['equity','자본총계',1],['equity_own','지배주주 자본']]],
+ ['cf','현금흐름표',[['ocf','영업활동',1],['icf','투자활동'],['fcf_fin','재무활동'],['capex','CAPEX(유형자산 취득)'],['fcf','FCF',1],['div','배당금 지급']]]
+];
+// 금융사(은행, 증권, 보험, 금융기타) 요약 표 (12/5 BK "네이버처럼 전부 반영"). 값이 없는 줄은 안 보임
+var FSGF=[
+ ['pl','손익계산서',[['rev','영업수익',1,'',0,1],['f_opex','영업비용'],['f_insres','보험손익'],['f_invres','투자손익'],['f_nii','순이자이익'],['f_ii','이자수익'],['f_ie','이자비용'],['f_nfi','순수수료이익'],['f_ga','일반관리비'],['op','영업이익',1,'',0,1],['f_noi','영업외수익'],['f_noe','영업외비용'],['pbt','세전이익'],['tax','법인세비용'],['ni','순이익',0,'',0,1],['ni_own','지배주주 순이익',1,'',0,1]]],
+ ['bs','재무상태표',[['assets','자산총계',1],['f_cashdue','현금및예치금'],['cash','현금및현금성자산'],['f_fvpl','당기손익-공정가치측정 금융자산'],['f_fvoci','기타포괄손익-공정가치측정 금융자산'],['f_ac','상각후원가측정 금융자산'],['f_loan','대출채권'],['f_deriv','파생상품자산'],['f_eqm','관계기업투자'],['f_invp','투자부동산'],['ppe','유형자산'],['f_rou','사용권자산'],['f_intg','무형자산'],
+   ['liab','부채총계',1],['f_depo','예수부채'],['f_insl','보험계약부채'],['f_invcl','투자계약부채'],['f_fvpll','당기손익-공정가치측정 금융부채'],['f_borr','차입부채'],['bd','사채'],['equity','자본총계',1],['equity_own','지배주주 자본']]],
+ null
+];
+// 투자지표 (네이버 투자지표처럼)
+var IVG=[
+ ['수익성 (%)',[['gpm','매출총이익률',0,'%'],['opm','영업이익률',1,'%'],['npm','순이익률',0,'%'],['ebm','EBITDA 마진율',0,'%'],['roe','ROE',1,'%'],['roa','ROA',0,'%']]],
+ ['성장성 (전년 대비 %)',[['g_rev','매출액 증가율',1,'%'],['g_op','영업이익 증가율',1,'%'],['g_ni','지배순이익 증가율',0,'%'],['g_eps','EPS 증가율',0,'%'],['g_as','총자산 증가율',0,'%'],['g_eq','자기자본 증가율',0,'%']]],
+ ['안정성 (%)',[['debt','부채비율',1,'%'],['curr','유동비율',0,'%'],['eqr','자기자본비율',0,'%'],['nd','순차입금비율',0,'%']]],
+ ['활동성 (회)',[['t_as','총자산회전율',1,'회'],['t_inv','재고자산회전율',0,'회'],['t_ppe','유형자산회전율',0,'회']]],
+ ['주당 지표 (원)',[['eps','EPS',1,'원'],['bps','BPS',1,'원'],['cps','CPS',0,'원'],['sps','SPS',0,'원'],['dps','DPS',0,'원']]],
+ ['가치 지표',[['per','PER (배)',1,'배'],['pbr','PBR (배)',1,'배'],['pcr','PCR (배)',0,'배'],['psr','PSR (배)',0,'배'],['eve','EV/EBITDA (배)',0,'배'],['dy','현금배당수익률 (%)',0,'%'],['dpr','현금배당성향 (%)',0,'%']]]
+];
+var FL=['rev','cogs','gp','op','ni','ni_own','ocf','dep','amort','dep_rou'],BL=['assets','equity','equity_own','liab','cur_assets','cur_liab','inv','ppe','cash','b_st','b_cl','b_lt','bd','bd_c','cb','cb_c','ls_c','ls_n'];
+function invest(d,D,s,o,ytd,n){
+ var A=D[mode],q=D.q,iv={},F={},B={},BP={},P=[],S=[],SR=[];
+ var qi={};q.p.forEach(function(p,i){qi[p]=i});
+ function qv(k,i){return q.v[k]?q.v[k][i]:null}
+ function ttm(k,i){if(i<3)return null;var t=0;for(var j=i-3;j<=i;j++){var x=qv(k,j);if(x==null)return null;t+=x}return t}
+ for(var i=0;i<n;i++){
+  var last=ytd&&i===n-1;
+  FL.forEach(function(k){F[k]=F[k]||[];F[k][i]=mode==='q'?ttm(k,i):last?ttm(k,q.p.length-1):(A.v[k]?A.v[k][i]:null)});
+  BL.forEach(function(k){B[k]=B[k]||[];BP[k]=BP[k]||[];
+   if(mode==='q'){B[k][i]=qv(k,i);BP[k][i]=i>=4?qv(k,i-4):null}
+   else if(last){var L=q.p.length-1;B[k][i]=qv(k,L);BP[k][i]=L>=4?qv(k,L-4):null}
+   else{B[k][i]=A.v[k]?A.v[k][i]:null;BP[k][i]=i>0&&A.v[k]?A.v[k][i-1]:null}});
+  var mk=last?null:(A.mk||[])[i];
+  if(last){var m=MKT&&MKT.v[d.c];if(m){mk=[m[0],m[1],m[1]]}else mk=(q.mk||[])[q.p.length-1]}
+  P[i]=mk?mk[0]:null;S[i]=mk?mk[1]:null;SR[i]=mk?mk[2]:null;
+ }
+ function each(f){var r=[];for(var i=0;i<n;i++){var v=f(i);r.push(v==null||!isFinite(v)?null:v)}return r}
+ function av(k,i){var a=B[k][i],b=BP[k][i];if(a==null)return null;return b!=null?(a+b)/2:a}
+ function dv(x,y,m){return x==null||y==null||y<=0?null:x/y*(m||1)}
+ var ebitda=each(function(i){var dp=F.dep[i];if(dp==null||F.op[i]==null)return null;return F.op[i]+dp+(F.amort[i]||0)+(F.dep_rou[i]||0)});
+ var debt=each(function(i){var t=0,any=false;['b_st','b_cl','b_lt','bd','bd_c','cb','cb_c','ls_c','ls_n'].forEach(function(k){if(B[k][i]!=null){t+=B[k][i];any=true}});return any?t:(B.liab[i]!=null?0:null)});
+ var nd=each(function(i){return debt[i]==null?null:debt[i]-(B.cash[i]||0)});
+ iv.gpm=each(function(i){return dv(F.gp[i],F.rev[i],100)});
+ iv.opm=each(function(i){return dv(F.op[i],F.rev[i],100)});
+ iv.npm=each(function(i){return dv(F.ni[i],F.rev[i],100)});
+ iv.ebm=each(function(i){return dv(ebitda[i],F.rev[i],100)});
+ iv.roe=each(function(i){return dv(F.ni_own[i],av('equity_own',i),100)});
+ iv.roa=each(function(i){return dv(F.ni[i],av('assets',i),100)});
+ iv.debt=each(function(i){return dv(B.liab[i],B.equity[i],100)});
+ iv.curr=each(function(i){return dv(B.cur_assets[i],B.cur_liab[i],100)});
+ iv.eqr=each(function(i){return dv(B.equity[i],B.assets[i],100)});
+ iv.nd=each(function(i){return dv(nd[i],B.equity[i],100)});
+ iv.t_as=each(function(i){return dv(F.rev[i],av('assets',i))});
+ iv.t_inv=each(function(i){return dv(F.cogs[i]!=null?F.cogs[i]:F.rev[i],av('inv',i))});
+ iv.t_ppe=each(function(i){return dv(F.rev[i],av('ppe',i))});
+ // 주당 지표는 보통주 + 우선주 수로 나눔 (우선주 수는 지금 값으로 고정, 지난 우선주 수 자료가 없음)
+ var PF=(MKT&&MKT.v[d.c]&&MKT.v[d.c][2])||0;
+ function ps(k,bal){return each(function(i){var x=bal?B[k][i]:F[k][i];return x==null||!S[i]?null:x*1e8/(S[i]+PF)})}
+ iv.eps=ps('ni_own');iv.bps=ps('equity_own',1);iv.cps=ps('ocf');iv.sps=ps('rev');
+ // 배당: DART 보고 값(그때 주식 기준) -> 지금 주식 기준으로 환산
+ iv.dps=each(function(i){if(mode!=='a'||(ytd&&i===n-1))return null;var y=d.dv&&d.dv[String(s.p[i])];if(!y||y[0]==null)return null;
+  if(!(SR[i]&&S[i])||Math.abs(SR[i]/S[i]-1)<0.01)return y[0];
+  var m4=(A.mk||[])[i];if(m4&&m4[3]){var ad=y[0]*SR[i]/S[i];if(!(y[1]>0)||!P[i])return ad;return Math.abs(Math.log(ad/P[i]*100/y[1]))<=Math.abs(Math.log(y[0]/P[i]*100/y[1]))?ad:y[0]}   // 12/6: 나중 보고서는 이미 분할 후 기준으로 적기도 함(삼성전자 2017 850원) -> 공시 배당수익률과 맞는 쪽   // 12/5: 실제 주가로 구한 정확한 환산 배율이면 그대로 (WiseReport 수정DPS와 같은 방식)
+  // 12/5 BK '틀린 거 절대 없게': 분할, 병합이 있던 해는 원래 값과 주식수로 조정한 값 중 공시 배당수익률과 맞는 쪽만 씀. 둘 다 안 맞으면 비움
+  if(!(y[1]>0)||!P[i])return null;
+  var c=[y[0],y[0]*SR[i]/S[i]].map(function(v){return[v,Math.abs(Math.log((v/P[i]*100)/y[1]))]}).filter(function(x){return x[1]<Math.log(2)}).sort(function(a,b){return a[1]-b[1]});
+  return c.length?c[0][0]:null});
+ iv.dps=iv.dps.map(function(v,i){return v!=null&&(v<0||P[i]&&v/P[i]*100>25)?null:v});   // 12/6: 배당수익률 25% 넘으면 공시 오류(와이엔텍 배당총액을 주당 칸에, 방림 2019 분할 전 기준)로 보고 비움
+ iv.dy=each(function(i){var v=iv.dps[i];return v!=null&&P[i]?v/P[i]*100:null});   // 12/5: 배당수익률 = DPS / 기말 주가 (지금 기준 수정) 로 직접 계산
+ iv.dpr=each(function(i){if(mode!=='a'||(ytd&&i===n-1))return null;var y=d.dv&&d.dv[String(s.p[i])];return y?y[2]:null});
+ function mul(x){return each(function(i){var v=x[i];return P[i]==null||v==null||v<=0?null:P[i]/v})}
+ iv.per=mul(iv.eps);iv.pbr=mul(iv.bps);iv.pcr=mul(iv.cps);iv.psr=mul(iv.sps);
+ iv.perT=iv.per.map(function(v,i){return v==null&&P[i]!=null&&iv.eps[i]!=null&&iv.eps[i]<0?'적자':v});   // 12/6 BK: 순이익 적자 해는 비우지 말고 '적자' (표에만, 차트는 숫자만)
+ iv.eve=each(function(i){if(P[i]==null||!S[i]||nd[i]==null||!ebitda[i]||ebitda[i]<=0)return null;return(P[i]*(S[i]+PF)/1e8+nd[i])/ebitda[i]});
+ // 성장성: 재무제표와 같은 기준 (연간은 전년, 분기는 전년 같은 분기, 누적 열은 전년 같은 기간)
+ var lag=mode==='a'?1:4;
+ var P0=mode==='a'&&A.p0||{};   // 12/6: 첫해(2015) 증가율은 2014년(전기) 숫자로
+ function gr(k,turn){var a=o[k]||[];return a.map(function(x,i){return yv(x,ytd&&i===n-1?ytd.prev[k]:(i<lag?(i===0&&P0[k]!=null?P0[k]:null):a[i-lag]),turn)})}
+ iv.g_rev=gr('rev');iv.g_op=gr('op',1);iv.g_ni=gr('ni_own',1);
+ iv.g_eps=iv.eps.map(function(x,i){var p=i<lag?(i===0&&P0.ni_own!=null&&A.mk0&&A.mk0[1]?P0.ni_own*1e8/(A.mk0[1]+PF):null):iv.eps[i-lag];if(ytd&&i===n-1)p=null;return yv(x,p,1)});
+ function gb(k){return each(function(i){var a=B[k][i],b=mode==='a'&&!(ytd&&i===n-1)?(i>0&&A.v[k]?A.v[k][i-1]:(i===0&&P0[k]!=null?P0[k]:null)):BP[k][i];return a==null||b==null||b<=0?null:(a/b-1)*100})}
+ iv.g_as=gb('assets');iv.g_eq=gb('equity');
+ return iv;
+}
+// 세부 항목 (토글). 회사별 fsd/{코드}.json 을 열 때만 불러옴
+var DET={},det={pl:false,bs:false,cf:false};
+var DETW={};
+function loadDet(c){
+ if(DETW[c])return;DETW[c]=1;
+ var p=SRC.det?Promise.resolve(SRC.det[c]):getJSON(SRC.base+'fsd/'+c+'.json');
+ p.then(function(x){DET[c]=x||{};render()}).catch(function(){DET[c]={};render()});
+}
+function nz(x){return String(x).replace(/\(.*?\)|[\s.·]/g,'').replace(/^(당기|분기|반기)/,'')}
+function detTable(g,d,s,st,n,thead,W1,WC,nc,tg,ytd){
+ var X=DET[d.c];if(!X){setTimeout(function(){loadDet(d.c)},0);return'<div class="th3"><h3>'+g[1]+'</h3>'+tg+'</div><div class="empty">불러오는 중</div>';}
+ var B=(basis==='s'&&d.sep)?X.s:X.c;var M=B&&B[mode];var rows=M&&M[g[0]];
+ if(!rows||!rows.length)return'<div class="th3"><h3>'+g[1]+'</h3>'+tg+'</div><p class="note">세부 항목이 없습니다.</p>';
+ var pi={};M.p.forEach(function(p,i){pi[String(p)]=i});
+ var qM=B.q,qpi={};if(qM)qM.p.forEach(function(p,i){qpi[p]=i});
+ var body='';
+ rows.forEach(function(r){
+  var nm=r[0],ind=r[1],v=r[2],qr=null;
+  if(ytd&&qM){var QL=qM[g[0]]||[];qr=QL.filter(function(z){return r[3]&&z[3]===r[3]&&r[3].slice(0,3)!=='nm:'})[0]||QL.filter(function(z){return nz(z[0])===nz(nm)})[0]}
+  body+='<tr'+(ind===0?' class="k"':'')+'><td class="l" style="padding-left:'+(10+ind*10)+'px;white-space:normal">'+esc(nm)+'</td>';
+  for(var i=st;i<n;i++){var lab=String(s.p[i]),x=null;
+   if(lab in pi)x=v[pi[lab]];
+   else if(ytd&&i===n-1&&qr){var lp=qM.p[qM.p.length-1],k=+lp[0],yy=lp.slice(2);
+    if(g[0]==='bs')x=qr[2][qM.p.length-1];else{var t=0,ok=true;for(var j=1;j<=k;j++){var ix=qpi[j+'Q'+yy];if(ix==null||qr[2][ix]==null){ok=false;break}t+=qr[2][ix]}x=ok?Math.round(t*10)/10:null}}
+   body+='<td'+(typeof x==='number'&&x<0?' class="neg"':'')+'>'+fmtU(x,'')+'</td>'}
+  body+='</tr>';
+ });
+ return'<div class="th3"><h3>'+g[1]+' <small>세부</small></h3>'+tg+'</div><div class="tw"><table class="dt" style="table-layout:fixed;width:'+(W1+40+nc*WC)+'px">'+thead.replace('<col style="width:'+W1+'px">','<col style="width:'+(W1+40)+'px">')+'<tbody>'+body+'</tbody></table></div>';
+}
+// 사업분석 (12/6 BK: 정기보고서 '사업의 내용'을 증권사 문체로 간략히). out/biz/{코드}.json
+var BIZ={};
+function bizRender(d){
+ var el=$('#fs-biz');if(!el)return;
+ var x=BIZ[d.c];
+ if(x===undefined){(SRC.biz?Promise.resolve(SRC.biz[d.c]||null):getJSON(SRC.base+'biz/'+d.c+'.json').catch(function(){return null})).then(function(v){BIZ[d.c]=v;if(cur===d&&gm==='biz')bizRender(d)});return}
+ if(!x){el.innerHTML='<div class="empty">사업분석 자료를 준비 중입니다</div>';return}
+ // 12/6 BK 새 형식: 기업 개요, 주요 제품 및 서비스, 원재료와 가격, 매출 실적, 수주잔고(있으면)
+ function nf(v,u,dc){if(v==null||v==='')return'';if(typeof v!=='number')return esc(v);return u==='조원'||dc?v.toFixed(1).replace(/\B(?=(\d{3})+(?!\d))/g,','):Math.round(v).toLocaleString('ko-KR')}
+ function hasDec(T,ks){return T.some(function(r){return ks.some(function(k){return typeof r[k]==='number'&&r[k]%1!==0&&Math.abs(r[k])<1000})})}   // 표 안에 소수 있는 칸이 있으면 같은 칸 전부 소수 첫째 자리
+ function ul(a){return a&&a.length?'<ul class="bzp">'+a.map(function(t){return'<li>'+esc(t)+'</li>'}).join('')+'</ul>':''}
+ function hd(t,u,b){var s=[u,b].filter(Boolean).join(', ');return'<div class="th3"><h3>'+t+(s?' <small>('+s+')</small>':'')+'</h3></div>'}   // 12/7 BK: 단위 옆에 기준 ('25년 사업보고서, 3Q26 누적 등)
+ function grid(H,T,u,num){   // 첫 칸 글자, num 에 든 칸은 숫자
+  var dc={};Object.keys(num).forEach(function(k){dc[k]=hasDec(T,[+k])});
+  return'<div class="tw"><table class="bz bzg"><thead><tr>'+H.map(function(c,k){return'<th'+(num[k]?'':' class="l"')+'>'+esc(c)+'</th>'}).join('')+'</tr></thead><tbody>'+
+   T.map(function(r,ri){var last=ri===T.length-1&&/합계|총계|계$/.test(r[0]);return'<tr'+(last?' class="k"':'')+'>'+r.map(function(c,k){return num[k]?'<td'+(typeof c==='number'&&c<0?' class="neg"':'')+'>'+nf(c,u,dc[k])+'</td>':'<td class="l">'+esc(c==null?'':c)+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>'}
+ var h='<p class="bzh">'+esc(x.h)+'</p>';
+ function B(s){return(s&&s.per)||x.per||(x.y?"'"+String(x.y).slice(-2)+'년 사업보고서':'')}
+ h+=hd('기업 개요')+ul(x.ov);
+ if(x.pr&&x.pr.t&&x.pr.t.length){var pdc=hasDec(x.pr.t,[2]),mx=Math.max.apply(null,x.pr.t.map(function(r){return r[3]||0}));
+  h+=hd('주요 제품 및 서비스',x.pr.u,B(x.pr))+'<div class="tw"><table class="bz"><colgroup><col style="width:22%"><col><col style="width:18%"><col style="width:22%"></colgroup><thead><tr><th class="l">부문</th><th class="l">주요 제품, 서비스</th><th>매출액</th><th>비중</th></tr></thead><tbody>'+
+  x.pr.t.map(function(r){var ng=r[2]<0;return'<tr'+(ng?' class="bzx"':'')+'><td class="l">'+esc(r[0])+'</td><td class="l">'+esc(r[1]||'')+'</td><td'+(ng?' class="neg"':'')+'>'+nf(r[2],x.pr.u,pdc)+'</td><td>'+(r[3]==null?'':'<span class="bzb">'+(ng?'':'<i style="width:'+Math.max(2,r[3]/mx*100)+'%"></i>')+'</span><b'+(ng?' class="neg"':'')+'>'+r[3].toFixed(1)+'%</b>')+'</td></tr>'}).join('')+'</tbody></table></div>'+ul(x.pr.pt)}
+ if(x.ds&&x.ds.length)h+=hd('부문별 사업')+'<dl class="bzd">'+x.ds.map(function(r){return'<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>'}).join('')+'</dl>';   // 12/6 BK: 부문별 설명 핵심만
+ if(x.rm){h+=hd('원재료',x.rm.t&&x.rm.t.length?x.rm.u||'억원':'',B(x.rm));
+  if(x.rm.t&&x.rm.t.length)h+=grid(['원재료','용도','매입액','비중(%)','주요 매입처'],x.rm.t,x.rm.u||'억원',{2:1,3:1});
+  if(x.rm.pc&&x.rm.pc.t&&x.rm.pc.t.length){var nn={};x.rm.pc.h.forEach(function(_,k){if(k)nn[k]=1});h+='<h4 class="bz4">원재료 가격</h4>'+grid(x.rm.pc.h,x.rm.pc.t,'',nn)}
+  h+=ul(x.rm.pt)}
+ if(x.sl&&x.sl.t&&x.sl.t.length){var ns={};x.sl.h.forEach(function(_,k){if(k)ns[k]=1});h+=hd('매출 실적',x.sl.u,B(x.sl))+grid(x.sl.h,x.sl.t,x.sl.u,ns)+ul(x.sl.pt)}
+ if(x.ex&&x.ex.t&&x.ex.t.length){var ne={};x.ex.h.forEach(function(_,k){if(k)ne[k]=1});h+=hd('내수, 수출',x.ex.u,B(x.ex))+grid(x.ex.h,x.ex.t,x.ex.u,ne)+ul(x.ex.pt)}   // 12/6 BK: 수출 내수 있으면
+ if(x.sub&&x.sub.t&&x.sub.t.length){var su=x.sub.u||'억원',sf=x.sub.t.some(function(r){return r.length>4}),fdc=hasDec(x.sub.t,[4,5]);
+  function pc(v){return typeof v==='number'?v.toFixed(v%1?Math.min(2,String(v).split('.')[1].length):1):esc(v||'')}
+  function mv(v){return v==null?'':'<span'+(v<0?' class="neg"':'')+'>'+(su==='조원'?v.toFixed(2):nf(v,su,fdc))+'</span>'}
+  h+=hd('연결 자회사, 지분법 회사',sf?su:'',B(x.sub))+'<div class="tw"><table class="bz bzg"><thead><tr><th class="l">회사명</th><th class="l">구분</th><th class="l">주요 사업</th><th>지분율(%)</th>'+(sf?'<th>매출액</th><th>순이익</th>':'')+'</tr></thead><tbody>'+x.sub.t.map(function(r){return'<tr><td class="l">'+esc(r[0])+'</td><td class="l"><span class="bzs'+(r[1]==='연결'?' on':'')+'">'+esc(r[1])+'</span></td><td class="l">'+esc(r[2]||'')+'</td><td>'+pc(r[3])+'</td>'+(sf?'<td>'+mv(r[4])+'</td><td>'+mv(r[5])+'</td>':'')+'</tr>'}).join('')+'</tbody></table></div>'+ul(x.sub.pt)}   // 12/6 BK: 연결 자회사, 지분법 회사, 지분율
+ if(x.bl&&x.bl.t&&x.bl.t.length){var nb={};x.bl.h.forEach(function(_,k){if(k)nb[k]=1});h+=hd('수주잔고',x.bl.u,B(x.bl))+grid(x.bl.h,x.bl.t,x.bl.u,nb)+ul(x.bl.pt)}
+ h+='<p class="note">자료: '+x.y+'년 사업보고서('+x.rd.slice(0,4)+'.'+x.rd.slice(4,6)+'.'+x.rd.slice(6)+' 제출) \'II. 사업의 내용\''+(x.sub?', 자회사는 연결재무제표 주석과 상세표':'')+'. 부문별 매출은 부문 간 내부거래 포함. <a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo='+x.rn+'" target="_blank" rel="noopener">원문 보기</a></p>';
+ el.innerHTML=h;
+}
+// 최근 공시
+var DISC={},dty='';
+var TY={A:'정기',B:'주요사항',C:'발행',D:'지분',E:'기타',F:'감사',I:'거래소',J:'공정위'};
+// 12/5 BK '코, 코정은 뭐야': DART 비고 글자(유=유가증권시장본부, 코=코스닥시장본부, 채, 넥, 공 등 소관 표시)는 빼고 정정, 철회, 연결 포함만 말로
+function rmTag(m){return(m||'').indexOf('정')>=0?' <small>정정</small>':''}   // 12/5 BK: 정정만 표기
+function discRender(d){
+ var el=$('#fs-disc');if(!el)return;
+ var x=DISC[d.c];
+ if(x===undefined){(SRC.disc?Promise.resolve(SRC.disc[d.c]||null):getJSON(SRC.base+'disc/'+d.c+'.json').catch(function(){return null})).then(function(v){DISC[d.c]=v;if(cur===d&&sec==='disc')discRender(d)});return}
+ if(!x||!x.l.length){el.innerHTML='<div class="empty">최근 공시가 없습니다</div>';return}
+ var L=x.l.filter(function(r){return!dty||r[1]===dty});
+ var cnt={};x.l.forEach(function(r){cnt[r[1]]=(cnt[r[1]]||0)+1});
+ var h='<div class="chips dchips"><button class="chip'+(dty===''?' on':'')+'" data-t="">전체 '+x.l.length+'</button>'+['A','I','B','D','C','E','F','J'].filter(function(t){return cnt[t]}).map(function(t){return'<button class="chip'+(dty===t?' on':'')+'" data-t="'+t+'">'+TY[t]+' '+cnt[t]+'</button>'}).join('')+'</div>';
+ h+='<table class="dl"><thead><tr><th>날짜</th><th>구분</th><th class="t">공시 제목</th><th>제출인</th></tr></thead><tbody>'+L.map(function(r,i){
+  var g=r[6],t=g?'<a href="#" class="dg" data-i="'+i+'">'+esc(r[2])+'</a> <small class="dgn">'+g.length+'건 ▾</small>':'<a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo='+r[5]+'" target="_blank" rel="noopener">'+esc(r[2])+'</a>';
+  var sub=g?'<tr class="dsub" id="dsub'+i+'" hidden><td></td><td colspan="3">'+g.map(function(y){return'<a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo='+y[1]+'" target="_blank" rel="noopener">'+esc(y[0])+'</a>'}).join('')+'</td></tr>':'';
+  return'<tr><td>'+r[0].slice(2,4)+'.'+r[0].slice(4,6)+'.'+r[0].slice(6)+'</td><td><span class="ty ty'+r[1]+'">'+TY[r[1]]+'</span></td><td class="t">'+t+rmTag(r[4])+'</td><td class="f">'+esc(r[3])+'</td></tr>'+sub}).join('')+'</tbody></table>';
+ h+='<p class="note">최근 '+x.l.length+'건, '+x.d.slice(0,4)+'.'+x.d.slice(4,6)+'.'+x.d.slice(6)+'까지. 정기보고서, 주요사항, 거래소, 지분, 발행, 기타, 외부감사, 공정위 공시. 제목을 누르면 DART 원문으로 갑니다. 동일자 지분 공시는 합산 표기(클릭 시 개별 공시 확인).</p>';
+ el.innerHTML=h;
+ el.querySelectorAll('.dchips .chip').forEach(function(b){b.onclick=function(){dty=b.dataset.t;discRender(d)}});
+ el.querySelectorAll('a.dg').forEach(function(a){a.onclick=function(e){e.preventDefault();var s=el.querySelector('#dsub'+a.dataset.i),n=a.parentNode.querySelector('.dgn');s.hidden=!s.hidden;n.textContent=n.textContent.slice(0,-1)+(s.hidden?'▾':'▴')}});
+}
+function bind(){
+ // 분기 표: 해가 바뀌는 칸(1Q..)과 누적 칸 앞에 회색 세로선 (12/5 BK 연도별 구분선)
+ root.querySelectorAll('table').forEach(function(t){var h=t.querySelector('thead tr');if(!h)return;var ix=[];
+  [].forEach.call(h.children,function(c,i){if(i>0&&/^(1Q\d\d|\dQ\d\d 누적)/.test(c.textContent.trim()))ix.push(i)});
+  if(!ix.length)return;t.querySelectorAll('tr').forEach(function(r){ix.forEach(function(i){var c=r.children[i];if(c&&r.children.length===h.children.length)c.classList.add('yb')})})});
+ root.querySelectorAll('a.ohx').forEach(function(e){e.onclick=function(ev){ev.preventDefault();var ts=root.querySelectorAll('.ohr'+e.dataset.g);var o=ts[0].style.display==='none';ts.forEach(function(t){t.style.display=o?'':'none'});e.querySelector('.pm').textContent=o?'−':'+'}});  // 12/5 BK 회차는 눌러서 펼침
+ root.querySelectorAll('a.shx').forEach(function(e){e.onclick=function(ev){ev.preventDefault();var ts=root.querySelectorAll('.shs'+e.dataset.i);var o=ts[0].style.display==='none';ts.forEach(function(t){t.style.display=o?'':'none'});e.querySelector('.pm').textContent=o?'−':'+'}});
+ root.querySelectorAll('.tabs button[data-s]').forEach(function(b){b.onclick=function(){sec=b.dataset.s;render()}});
+ root.querySelectorAll('.tabs button[data-m]').forEach(function(b){b.onclick=function(){mode=b.dataset.m;render()}});
+ root.querySelectorAll('.tabs button[data-b]').forEach(function(b){b.onclick=function(){if(b.disabled||!cur.sep)return;basis=b.dataset.b;render()}});
+}
+// 오른쪽 정보 칸: 시가총액, 발행주식수(보통주), 최대주주 지분율, 5% 이상 주주
+// 2026-12-05 BK: 종목명 밑에 기본정보 가로로, 오버행은 오른쪽으로 떼고, 버튼은 그 밑
+function top(d,mt){var f=info(d);return'<div class="top'+(f.o?' has-o':'')+'"><div class="th">'+head(d)+'</div><div class="tl">'+f.b+'</div>'+f.o+'<div class="tm">'+mt+'</div></div>'}
+function won(x){if(x>=1e12)return(x/1e12).toLocaleString('ko-KR',{maximumFractionDigits:1})+'조원';return Math.round(x/1e8).toLocaleString('ko-KR')+'억원'}
+function info(d){
+ var m=MKT&&MKT.v[d.c],r='';
+ if(m)r+='<tr><th>주가</th><td>'+m[0].toLocaleString('ko-KR')+'원</td></tr><tr><th>시가총액</th><td>'+won(m[0]*m[1])+'</td></tr><tr><th>발행주식수(보통주)</th><td>'+m[1].toLocaleString('ko-KR')+'주</td></tr>';
+ // 주요주주 표 (2026-12-05 BK 네이버 '주요주주' 느낌): 최대주주 외 N인(누르면 특수관계인 이름), 5% 이상 주주
+ var basic=r.replace(/<tr><th>(.*?)<\/th><td>/g,'<div class="kc"><i>$1</i><div>').replace(/<\/td><\/tr>/g,'</div></div>');r='';
+ var x=d.hd&&d.hd.mx,sh=[],sub='';
+ function nn(s){return String(s||'').replace(/㈜|\((주|유|유한|합)\)|주식회사|유한책임회사|유한회사|합자회사|\s/g,'').toLowerCase()}   // 12/5: 빅튜라(유) = 빅튜라
+ function cn(s){return String(s||'').replace(/\s+/g,' ').replace(/㈜|\(주\)|주식회사/g,'').trim()}
+ var dup=[];
+ var ps={};if(x){(x.ps||[]).concat([x.nm]).forEach(function(z){if(z)ps[nn(z)]=1})}
+ var b0=(d.hd&&d.hd.big)||[],b=b0.filter(function(y){return!ps[nn(y.nm)]});
+ if(x&&x.rt!=null){
+  var others=x.pp&&x.pp.length>1?x.pp.filter(function(z){return z[3]>0}):(x.ps||[]).filter(function(z){return nn(z)!==nn(x.nm)});
+  // 같은 묶음(본인, 특수관계인)의 5% 보고가 정기보고서보다 새것이면 그 원문의 주권(실제 주식)만 씀. CB, BW 등은 뺌 (12/5 BK)
+  var nw=b0.filter(function(y){return ps[nn(y.nm)]&&y.dt>(x.dt||'')&&y.a!=null&&y.I}).sort(function(p,q){return p.dt<q.dt?1:-1})[0];
+  var mq=x.qy,mr=x.rt;
+  if(nw){mq=nw.a;mr=nw.a/nw.I*100;others=nw.pr.map(function(z){return[z[0],z[1],z[2]/nw.I*100,z[2]]})}
+  var lab=(x.nm?cn(x.nm):'최대주주')+(others.length>1&&Array.isArray(others[0])?' 외 '+(others.length-1)+'인':(x.n>1?' 외 '+(x.n-1)+'인':''));
+  sh.push(['mx',lab,mq,mr,others.length&&Array.isArray(others[0])?others:[]]);   // 12/5 BK: 사람별 주식수가 아직 없으면 이름만 늘어놓지 않고 토글을 숨김
+ }else if(b0.length){b=b0}
+ // 5% 주주도 원문을 읽은 곳은 주권(실제 주식)만. CB, BW만 가진 곳(주권 0)은 빼고 오버행 인수자로 보임
+ b.forEach(function(y){var q=y.a!=null&&y.I?y.a:y.qy;
+  // 12/5 BK '지분 이건 뭐야': 이미 적은 주주와 주식 수가 똑같으면 같은 주식을 매매계약 등으로 함께 보고한 것 -> 중복 빼고 주석으로
+  if(q>0&&sh.some(function(z){return z[2]&&Math.abs(z[2]-q)<1})){dup.push(cn(y.nm));return}
+  if(y.a!=null&&y.I){if(y.a>0)sh.push(['b',cn(y.nm),y.a,y.a/y.I*100,[]])}else sh.push(['b',cn(y.nm),y.qy,y.rt,[]])});
+ // 자사주 맨 끝 (12/5 BK): 정기보고서 + 그 뒤 처분, 소각 공시 반영한 최신값. 지분은 지금 발행주식수 대비
+ if(d.ts&&d.ts.q>0)sh.push(['ts','자사주',d.ts.q,m?d.ts.q/m[1]*100:null,[]]);
+ var shT='';
+ if(sh.length){
+  shT='<div class="shh"><b>주요주주</b><small>[기준: '+String(d.hd&&d.hd.t||'').replace(/-/g,'.')+']</small></div><table class="sh shm"><colgroup><col style="width:46%"><col style="width:31%"><col style="width:23%"></colgroup><thead><tr><th>주요주주</th><th>보유주식수(보통)</th><th>보유지분(%)</th></tr></thead><tbody>'+
+  sh.map(function(y,i){var ex=y[4]&&y[4].length;
+   return'<tr><td class="n">'+(ex?'<a href="#" class="shx" data-i="'+i+'"><span class="pm">+</span>'+esc(y[1])+'</a>':esc(y[1]))+'</td><td>'+(y[2]?Math.round(y[2]).toLocaleString('ko-KR'):'-')+'</td><td>'+(y[3]!=null?y[3].toFixed(2):'-')+'</td></tr>'+
+    (!ex?'':Array.isArray(y[4][0])?
+      y[4].map(function(z){return'<tr class="shs shs'+i+'" style="display:none"><td class="n">'+esc(cn(z[0]))+(z[1]?'<small>'+esc(z[1])+'</small>':'')+'</td><td>'+(z[3]!=null?Math.round(z[3]).toLocaleString('ko-KR'):'-')+'</td><td>'+(z[2]!=null?z[2].toFixed(2):'-')+'</td></tr>'}).join('')
+     :'<tr class="shs shs'+i+'" style="display:none"><td colspan="3">'+y[4].map(function(z){return esc(cn(z))}).join(', ')+'</td></tr>')}).join('')+
+  '</tbody></table><p class="kvn">주: 최근 공시(정기보고서, 주식등의 대량보유상황보고서 등) 기준. CB, BW 등 잠재주식 제외'+((x&&x.aj)||b0.some(function(y){return y.aj})?'. 공시 이후 주식 병합, 분할, 무상증자, 신주 발행은 현재 발행주식수 기준으로 환산':'')+'</p>';
+ }
+ // 오버행 표 (12/5 BK 워드 시안: 구분 | 총수량 | 잔액 | 전환청구 시작일 | 인수자 | 발행주식 대비 %). CB, BW 묶음 줄 + 회차 줄 + 합계
+ var o=d.oh,R='';
+ var ds=function(s){var q=String(s||'').match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);return q?q[1].slice(2)+'.'+('0'+q[2]).slice(-2)+'.'+('0'+q[3]).slice(-2):''};
+ var eok=function(v){return v>=1e8?Math.round(v/1e8).toLocaleString('ko-KR')+'억':Math.round(v/1e4).toLocaleString('ko-KR')+'만'};
+ var fn=function(v){return Math.round(v).toLocaleString('ko-KR')};
+ var pc=function(v){return m?(v/m[1]*100).toFixed(1):'-'};
+ if(o&&o.r&&o.r.length){
+  var cbw=function(y){var w=d.cbw&&d.cbw[y[0]+'|'+y[1]];if(!w||!w.length)return'-';
+   return esc(w[0][0])+(w.length>1?' 외 '+(w.length-1)+'인':'')};   // 12/5 BK: 가장 많이 산 곳 + 외 N인
+  var tb='',tot=0,tam=0;
+  ['CB','BW'].forEach(function(ty){var L=o.r.filter(function(y){return y[0]===ty});if(!L.length)return;
+   var sq=0,sa=0;L.forEach(function(y){sq+=y[8]||0;sa+=y[7]||0});tot+=sq;tam+=sa;
+   tb+='<tr class="og"><td class="n"><a href="#" class="ohx" data-g="'+ty+'"><span class="pm">+</span>'+ty+'</a></td><td>'+fn(sq)+'</td><td>'+eok(sa)+'</td><td>'+pc(sq)+'</td><td></td><td></td><td></td></tr>';
+   L.forEach(function(y){tb+='<tr class="ohr ohr'+ty+'" style="display:none"><td class="n oi">'+esc(y[1])+(/\d$/.test(y[1])?'회':'')+'</td><td>'+fn(y[8])+'</td><td>'+eok(y[7])+'</td><td>'+pc(y[8])+'</td><td>'+fn(y[6])+'</td><td>'+ds(y[5])+'</td><td class="n ow">'+cbw(y)+'</td></tr>'})});
+  tb+='<tr class="og ot"><td class="n">합계</td><td>'+fn(tot)+'</td><td>'+eok(tam)+'</td><td>'+pc(tot)+'</td><td></td><td></td><td></td></tr>';
+  R+='<div class="shh"><b>오버행</b><small>[기준: '+(o.dt||d.last).slice(0,7).replace('-','.')+']</small></div><div class="ohs"><table class="sh oht ohf"><colgroup><col style="width:11%"><col style="width:14%"><col style="width:13%"><col style="width:11%"><col style="width:12%"><col style="width:13%"><col style="width:26%"></colgroup><thead><tr><th></th><th>전환가능<br>주식수(주)</th><th>미상환<br>잔액(원)</th><th>발행주식<br>대비(%)</th><th>전환가액<br>(원)</th><th>전환<br>가능일</th><th>인수자</th></tr></thead><tbody>'+tb+'</tbody></table></div>'+
+   '<p class="kvn">주: 미상환 CB, BW 기준'+(o.r.some(function(y){return y[9]})?'(정기보고서 제출 이후 발행분 포함)':'')+(o.cv?'. 이후 전환청구, 행사, 가액 조정 공시 반영('+o.cv.replace(/-/g,'.')+'까지)':'')+'. BW는 행사가액 기준. 인수자는 발행 시점 대상자 기준으로, 이후 양수도는 미반영</p>';
+ }
+ else{   // 12/5 BK: 오버행 없는 종목도 표는 두고 '해당사항 없음'
+  R+='<div class="shh"><b>오버행</b><small>[기준: '+d.last.slice(0,7).replace('-','.')+']</small></div><div class="ohs"><table class="sh oht ohf"><colgroup><col style="width:11%"><col style="width:14%"><col style="width:13%"><col style="width:11%"><col style="width:12%"><col style="width:13%"><col style="width:26%"></colgroup><thead><tr><th></th><th>전환가능<br>주식수(주)</th><th>미상환<br>잔액(원)</th><th>발행주식<br>대비(%)</th><th>전환가액<br>(원)</th><th>전환<br>가능일</th><th>인수자</th></tr></thead><tbody>'+
+   '<tr><td colspan="7" class="ohn">해당사항 없음</td></tr></tbody></table></div><p class="kvn">주: 미상환 CB, BW 기준</p>';
+ }
+ // 락업 해제: 상장 때 증권신고서 '유통가능 주식수' 일정 중 앞으로 남은 것 (2026-12-05 BK)
+ var k=d.lk;
+ if(k&&k.u&&k.u.length){
+  R+='<div class="shh"><b>의무보유 해제 일정</b><small>'+(k.ld?'[상장일: '+k.ld.replace(/-/g,'.')+']':'')+'</small></div><table class="sh oht"><thead><tr><th>의무보유 종료일</th><th>해제 주식수(주)</th><th>상장주식 대비(%)</th></tr></thead><tbody>'+
+   k.u.map(function(y){return'<tr><td class="n">'+y[0].slice(2).replace(/-/g,'.')+'</td><td>'+fn(y[1])+'</td><td>'+(y[2]!=null?y[2].toFixed(1):'-')+'</td></tr>'}).join('')+
+   '</tbody></table><p class="kvn">주: 증권신고서 기준</p>';
+ }
+ var kd=m&&MKT.d?MKT.d.split('-'):null;
+ return{b:'<div class="tl1">'+(basic?'<div class="kv">'+basic+'</div>'+(kd?'<p class="kvn">주: '+kd[0]+'.'+kd[1]+'.'+kd[2]+' 종가 기준</p>':''):'')+'</div><div class="tl2">'+shT+'</div>',o:R?'<div class="rt">'+R+'</div>':''};
+}
+function hasCons(s){return s.b.indexOf('연결')>=0}
+function head(d){
+ return '<div class="co"><h2>'+esc(d.n)+'</h2><span>'+d.c+'<i class="vb">|</i>'+esc(d.m)+'</span></div>'+
+  (d.fye!==12?'<p class="note">'+d.fye+'월 결산</p>':'');   // 12/5 BK: '최근 보고서' 줄 삭제 (12월 결산 아닌 회사만 결산월 표기)
+}
+function chips(list,grp,o,keep){
+ return list.map(function(x){var k=x[0];var has=o[k]&&o[k].some(function(v){return typeof v==='number'});if(!has)return keep?'<button class="chip off" disabled><i></i>'+x[1]+'</button>':'';
+  var on=k in sel[grp];return '<button class="chip'+(on?' on':'')+'" data-g="'+grp+'" data-k="'+k+'"><i style="background:'+(on?SLOTS[sel[grp][k]]:'')+'"></i>'+x[1]+'</button>'}).join('');
+}
+function toggle(g,k){
+ var S=sel[g];
+ if(k in S){delete S[k]}
+ else{var used=Object.keys(S).map(function(x){return S[x]});if(used.length>=4)return;for(var i=0;i<4;i++)if(used.indexOf(i)<0){S[k]=i;break}}
+ render();
+}
+function nice(lo,hi){
+ if(lo===hi){hi=lo+1}
+ var span=hi-lo,step=Math.pow(10,Math.floor(Math.log10(span/4)));
+ [1,2,2.5,5,10].some(function(m){if(span/(step*m)<=5){step*=m;return true}});
+ var a=Math.floor(lo/step)*step,b=Math.ceil(hi/step)*step,t=[];for(var v=a;v<=b+step/2;v+=step)t.push(+v.toFixed(6));return t;
+}
+function axisLab(v,pct){if(pct)return v+'%';var a=Math.abs(v);if(a>=10000)return(v/10000).toLocaleString('ko-KR',{maximumFractionDigits:1})+'조';return v.toLocaleString('ko-KR')+'억'}
+function drawIv(iv,s,st,en,pi){
+ var labels=s.p.slice(st,en).map(function(p){return String(p)});
+ function S(g){return Object.keys(sel[g]).filter(function(k){return iv[k]}).sort(function(a,b){return sel[g][a]-sel[g][b]}).map(function(k){return{k:k,c:SLOTS[sel[g][k]],v:iv[k].slice(st,en).map(function(x){return typeof x==='number'?x:null}),nm:NAMEI[k]}})}
+ chart($('#iv-c1'),'line',S('ivm'),labels,'배수 (배)',pi,'배');
+ chart($('#iv-c2'),'line',S('ivr'),labels,'비율 (%)',pi,'%');
+ chart($('#iv-c3'),'line',S('ivw'),labels,'주당 지표 (원)',pi,'원');
+}
+function drawCharts(o,s,st,en,pi){
+ var labels=s.p.slice(st,en).map(function(p){return String(p)});
+ var A=Object.keys(sel.amt).filter(function(k){return o[k]}).sort(function(a,b){return sel.amt[a]-sel.amt[b]});
+ var R=Object.keys(sel.rat).filter(function(k){return o[k]}).sort(function(a,b){return sel.rat[a]-sel.rat[b]});
+ chart($('#fs-c1'),'bar',A.map(function(k){return{k:k,c:SLOTS[sel.amt[k]],v:o[k].slice(st,en)}}),labels,'금액 (억원)',pi);
+ chart($('#fs-c2'),'line',R.map(function(k){return{k:k,c:SLOTS[sel.rat[k]],v:o[k].slice(st,en)}}),labels,'비율 (%)',pi);
+}
+function chart(el,type,S,labels,title,pi,unit){
+ var U=unit||(type==='bar'?'억':'%');
+ function al(t){return U==='억'?axisLab(t,false):U==='%'?axisLab(t,true):U==='원'?(Math.abs(t)>=10000?(t/10000).toLocaleString('ko-KR',{maximumFractionDigits:1})+'만':t.toLocaleString('ko-KR')):(+t.toFixed(2))+U}
+ el.style.display='';   // 12/5 BK: 고른 항목이 없는 차트는 칸을 비우지 않고 숨겨서 뒤 차트를 당김
+ if(!S.length){el.innerHTML='';el.style.display='none';return}
+ var EW=Math.max(280,el.clientWidth||500),H=220,L=EW<420?44:52,Rm=26,T=12,B=28,n=labels.length;
+ var MC=type==='bar'?Math.max(30,S.length*12+10):30,W=Math.max(EW-L,n*MC);   // 한 기간 최소 폭, 넘치면 옆으로 밀기
+ // 12/5 BK: 비율 차이가 너무 크면 큰 쪽을 우축으로 (폭이 4배 넘게 차이 날 때)
+ function rng(x){var a=x.v.filter(function(v){return typeof v==='number'});return a.length?Math.max.apply(null,a)-Math.min.apply(null,a)||Math.abs(a[0])||1:0}
+ S.forEach(function(x){x.ax=0});
+ if(type!=='bar'&&S.length>1){var o2=S.slice().sort(function(a,b){return rng(a)-rng(b)}),bi=-1,br=4;
+  for(var q=1;q<o2.length;q++){var r0=rng(o2[q-1]);if(r0>0&&rng(o2[q])/r0>br){br=rng(o2[q])/r0;bi=q}}
+  if(bi>0)o2.slice(bi).forEach(function(x){x.ax=1})}
+ var two=S.some(function(x){return x.ax}),Rr=two?(EW<420?44:52):0;
+ if(two)W=Math.max(EW-L-Rr,n*MC);
+ function scl(ax){var vals=[];S.forEach(function(x){if(x.ax===ax)x.v.forEach(function(v){if(typeof v==='number')vals.push(v)})});
+  if(!vals.length)return null;var lo=Math.min.apply(null,vals),hi=Math.max.apply(null,vals);
+  if(type==='bar'){lo=Math.min(0,lo);hi=Math.max(0,hi)}return nice(lo,hi)}
+ var tk=scl(0),tk2=two?scl(1):null;
+ if(!tk){el.innerHTML='';el.style.display='none';return}
+ if(tk2){var m=Math.max(tk.length,tk2.length);tk=ext(tk,m);tk2=ext(tk2,m)}   // 눈금 줄 맞추기
+ function ext(t,m){t=t.slice();var st=t[1]-t[0];while(t.length<m)t.push(t[t.length-1]+st);return t}
+ var y0=tk[0],y1=tk[tk.length-1];
+ var pw=W-Rm,ph=H-T-B,cw=pw/n;
+ function Y(v,ax){var a=ax&&tk2?tk2:tk,b0=a[0],b1=a[a.length-1];return T+ph-(v-b0)/(b1-b0)*ph}
+ var ga2='';if(tk2)tk2.forEach(function(t){ga2+='<text x="8" y="'+(Y(t,1)+4)+'" text-anchor="start" font-size="11" fill="#8a94a0">'+al(t)+'</text>'});
+ var g='',ga='';
+ tk.forEach(function(t){g+='<line x1="0" x2="'+(W-Rm)+'" y1="'+Y(t)+'" y2="'+Y(t)+'" stroke="'+(t===0?'#c3cad2':'#eef1f4')+'" stroke-width="1"/>';ga+='<text x="'+(L-8)+'" y="'+(Y(t)+4)+'" text-anchor="end" font-size="11" fill="#8a94a0">'+al(t)+'</text>'});
+ var every=Math.max(1,Math.ceil(42/cw));
+ labels.forEach(function(lb,i){if((n-1-i)%every===0)g+='<text x="'+(cw*i+cw/2)+'" y="'+(H-8)+'" text-anchor="middle" font-size="11" fill="#8a94a0">'+lb+'</text>'});
+ if(type==='bar'){
+  var gap=2,inner=Math.min(cw*0.72,S.length*22),bw=(inner-gap*(S.length-1))/S.length,z=Y(0);
+  S.forEach(function(x,j){x.v.forEach(function(v,i){if(typeof v!=='number')return;var x0=cw*i+(cw-inner)/2+j*(bw+gap),yv=Y(v),top=Math.min(yv,z),h=Math.max(1,Math.abs(z-yv)),r=Math.min(4,bw/2,h);
+   g+='<path d="'+barPath(x0,top,bw,h,r,v>=0)+'" fill="'+x.c+'"'+(i===pi?' fill-opacity=".4"':'')+'/>'})});
+ }else{
+  S.forEach(function(x){var d='',pen=false;x.v.forEach(function(v,i){if(typeof v!=='number'){pen=false;return}var px=cw*i+cw/2;d+=(pen?'L':'M')+px.toFixed(1)+' '+Y(v,x.ax).toFixed(1);pen=true});
+   g+='<path d="'+d+'" fill="none" stroke="'+x.c+'" stroke-width="2" stroke-linejoin="round"/>';
+   x.v.forEach(function(v,i){if(typeof v!=='number')return;g+='<circle cx="'+(cw*i+cw/2)+'" cy="'+Y(v,x.ax)+'" r="'+(cw<34?2.5:3.5)+'" fill="'+(i===pi?'#fff':x.c)+'" stroke="'+(i===pi?x.c:'#fff')+'" stroke-width="2"/>'})});
+ }
+ g+='<line id="hl" x1="0" x2="0" y1="'+T+'" y2="'+(T+ph)+'" stroke="#25282d" stroke-opacity=".25" stroke-width="1" style="display:none"/>';
+ for(var i=0;i<n;i++)g+='<rect data-i="'+i+'" x="'+(cw*i)+'" y="'+T+'" width="'+cw+'" height="'+ph+'" fill="transparent"/>';
+ var lg='<div class="lg">'+S.map(function(x){return'<span><i class="'+(type==='bar'?'':'ln')+'" style="background:'+x.c+'"></i>'+(x.nm||NAME[x.k])+(two?(x.ax?' (우축)':' (좌축)'):'')+'</span>'}).join('')+'</div>';
+ el.innerHTML='<div class="ctitle">'+title+'</div>'+lg+'<div class="chart" style="padding-left:'+L+'px;padding-right:'+Rr+'px"><svg class="cya" width="'+L+'" height="'+H+'">'+ga+'</svg>'+(two?'<svg class="cya cyr" width="'+Rr+'" height="'+H+'">'+ga2+'</svg>':'')+'<div class="csc"><svg width="'+W+'" height="'+H+'">'+g+'</svg></div><div class="tip"></div></div>';
+ var sc=el.querySelector('.csc'),svg=sc.querySelector('svg'),tip=el.querySelector('.tip'),hl=el.querySelector('#hl'),box=el.querySelector('.chart');
+ sc.scrollLeft=sc.scrollWidth;   // 최근 기간부터 보이게
+ svg.querySelectorAll('rect[data-i]').forEach(function(r){
+  r.addEventListener('mouseenter',show);r.addEventListener('touchstart',show,{passive:true});
+  function show(){var i=+r.dataset.i,cx=cw*i+cw/2;hl.setAttribute('x1',cx);hl.setAttribute('x2',cx);hl.style.display='';
+   tip.innerHTML='<b>'+labels[i]+'</b>'+S.map(function(x){var v=x.v[i];return'<div><span><i style="background:'+x.c+'"></i>'+(x.nm||NAME[x.k])+'</span><span>'+(typeof v==='number'?(U==='억'?fmt(v)+'억':U==='%'?v.toFixed(1)+'%':U==='원'?Math.round(v).toLocaleString('ko-KR')+'원':v.toFixed(2)+U):'-')+'</span></div>'}).join('');
+   tip.style.display='block';var bw=box.clientWidth,px=L+cx-sc.scrollLeft;tip.style.top='8px';
+   tip.style.left=(px>bw/2?Math.max(0,px-tip.offsetWidth-12):Math.min(bw-tip.offsetWidth,px+12))+'px'}
+ });
+ svg.addEventListener('mouseleave',function(){tip.style.display='none';hl.style.display='none'});
+}
+var rzT,rzW=0;window.addEventListener('resize',function(){clearTimeout(rzT);rzT=setTimeout(function(){var w=root.clientWidth;if(cur&&w!==rzW){rzW=w;render()}},200)});
+function barPath(x,y,w,h,r,up){
+ if(up)return'M'+x+' '+(y+h)+'V'+(y+r)+'Q'+x+' '+y+' '+(x+r)+' '+y+'H'+(x+w-r)+'Q'+(x+w)+' '+y+' '+(x+w)+' '+(y+r)+'V'+(y+h)+'Z';
+ return'M'+x+' '+y+'V'+(y+h-r)+'Q'+x+' '+(y+h)+' '+(x+r)+' '+(y+h)+'H'+(x+w-r)+'Q'+(x+w)+' '+(y+h)+' '+(x+w)+' '+(y+h-r)+'V'+y+'Z';
+}
+
+// 검색
+var inp=$('#fs-q'),sug=$('#fs-sug'),hits=[],hi=-1;
+function norm(s){return s.toLowerCase().replace(/\s/g,'')}
+var J_C='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',J_V=['ㅏ','ㅐ','ㅑ','ㅒ','ㅓ','ㅔ','ㅕ','ㅖ','ㅗ','ㅗㅏ','ㅗㅐ','ㅗㅣ','ㅛ','ㅜ','ㅜㅓ','ㅜㅔ','ㅜㅣ','ㅠ','ㅡ','ㅡㅣ','ㅣ'],
+ J_T=['','ㄱ','ㄲ','ㄱㅅ','ㄴ','ㄴㅈ','ㄴㅎ','ㄷ','ㄹ','ㄹㄱ','ㄹㅁ','ㄹㅂ','ㄹㅅ','ㄹㅌ','ㄹㅍ','ㄹㅎ','ㅁ','ㅂ','ㅂㅅ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'],
+ J_X={'ㄳ':'ㄱㅅ','ㄵ':'ㄴㅈ','ㄶ':'ㄴㅎ','ㄺ':'ㄹㄱ','ㄻ':'ㄹㅁ','ㄼ':'ㄹㅂ','ㄽ':'ㄹㅅ','ㄾ':'ㄹㅌ','ㄿ':'ㄹㅍ','ㅀ':'ㄹㅎ','ㅄ':'ㅂㅅ','ㅘ':'ㅗㅏ','ㅙ':'ㅗㅐ','ㅚ':'ㅗㅣ','ㅝ':'ㅜㅓ','ㅞ':'ㅜㅔ','ㅟ':'ㅜㅣ','ㅢ':'ㅡㅣ'};
+// 글자를 자모로 풀기: [자모 문자열, 자모마다 원래 글자 위치, 초성 문자열]
+function jamo(s){var o='',ix=[],ini='';for(var i=0;i<s.length;i++){var c=s.charCodeAt(i),t;
+ if(c>=0xAC00&&c<=0xD7A3){c-=0xAC00;t=J_C[Math.floor(c/588)]+J_V[Math.floor(c%588/28)]+J_T[c%28];ini+=J_C[Math.floor(c/588)]}
+ else{t=J_X[s[i]]||s[i];ini+=s[i]}
+ o+=t;for(var k=0;k<t.length;k++)ix.push(i)}return[o,ix,ini]}
+inp.addEventListener('input',function(){
+ var q=norm(inp.value);if(!q){sug.style.display='none';return}
+ // 한글 자모 단위로 맞춤 (12/5 BK: ㅍ, 핑 처럼 치는 중에도 '핑거', '피에스케이'가 나오게). 초성만 치면 초성으로도 찾음
+ if(!IDX.jm)IDX.forEach(function(x){var r=jamo(norm(x[1]));x.jm=r[0];x.ji=r[1];x.ini=r[2]});IDX.jm=1;
+ var qj=jamo(q)[0],qi=/^[ㄱ-ㅎ]+$/.test(q)&&q.length>1;
+ hits=[];IDX.forEach(function(x){var p=x.jm.indexOf(qj),k=9;
+  if(x[0].indexOf(q)===0){k=0;x.hl=null}else if(p===0){k=1}else if(qi&&x.ini.indexOf(q)>=0){k=x.ini.indexOf(q)===0?2:4;x.hl=null}else if(p>0){k=3}
+  if(k<9){if(k===1||k===3)x.hl=[x.ji[p],x.ji[p+qj.length-1]];hits.push([k,x])}});
+ hits=hits.sort(function(a,b){return a[0]-b[0]||a[1][1].length-b[1][1].length||b[1][3].localeCompare(a[1][3])}).slice(0,50).map(function(z){return z[1]});   // 12/6 BK: 방향키로 더 내려가게 12 -> 50
+ hi=-1;sug.innerHTML=hits.map(function(x,i){var nm=esc(x[1]);
+   if(x.hl){var raw=x[1].replace(/\s/g,'');var s0=x.hl[0],s1=x.hl[1];nm=esc(raw.slice(0,s0))+'<em>'+esc(raw.slice(s0,s1+1))+'</em>'+esc(raw.slice(s1+1))}
+   return'<div data-i="'+i+'"><span>'+nm+'</span><small>'+x[0]+' | '+x[2]+(x[3]<IDX.latest?' | '+x[3].replace('-','.')+'까지':'')+'</small></div>'}).join('')||'<div><small>찾는 회사가 없습니다</small></div>';
+ sug.style.display='block';
+ sug.querySelectorAll('div[data-i]').forEach(function(el){el.onmousedown=function(e){e.preventDefault();pick(hits[+el.dataset.i])}});
+});
+inp.addEventListener('keydown',function(e){
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){hi=Math.max(0,Math.min(hits.length-1,hi+(e.key==='ArrowDown'?1:-1)));sug.querySelectorAll('div[data-i]').forEach(function(el,i){el.classList.toggle('on',i===hi);if(i===hi){if(el.offsetTop<sug.scrollTop)sug.scrollTop=el.offsetTop;else if(el.offsetTop+el.offsetHeight>sug.scrollTop+sug.clientHeight)sug.scrollTop=el.offsetTop+el.offsetHeight-sug.clientHeight}});e.preventDefault()}
+ else if(e.key==='Enter'){var x=hits[hi>=0?hi:0];if(x)pick(x)}
+});
+inp.addEventListener('blur',function(){setTimeout(function(){sug.style.display='none'},150)});
+function pick(x){sug.style.display='none';inp.value=x[1];inp.blur();open(x[0])}
+function open(c){
+ $('#fs-main').innerHTML='<div class="empty">불러오는 중</div>';
+ loadCo(c).then(function(d){if(!d)throw 0;cur=d;showAll=false;render()}).catch(function(e){if(window.console)console.error(e);$('#fs-main').innerHTML='<div class="empty">자료를 불러오지 못했습니다</div>'});
+}
+Promise.resolve(SRC.mkt||getJSON(SRC.base+'fs_mkt.json').catch(function(){return null})).then(function(m){MKT=m;if(cur)render()});
+loadIdx().then(function(ix){IDX=ix;IDX.latest=ix.reduce(function(m,x){return x[3]>m?x[3]:m},'');var qc=(location.search.match(/[?&]code=([0-9A-Za-z]{6})/)||[])[1];if(qc)qc=qc.toUpperCase();if(qc&&IDX.some(function(x){return x[0]===qc}))open(qc);else if(SRC.first)open(SRC.first)});
+})();
+</script>
+<script>
+(function(){
+  /* 12/8 BK: 다른 페이지(마켓데이터, 수주 공시)처럼 머리를 페이지 맨 위(사이트 메뉴 뒤)까지 끌어올림 */
+  var R=document.getElementById('arc-fs');if(!R)return;
+  function fit(){var cur=parseFloat(R.style.marginTop)||0;var top=R.getBoundingClientRect().top+window.pageYOffset;if(Math.abs(top)>0.5)R.style.marginTop=(cur-top)+'px'}
+  fit();window.addEventListener('load',fit);window.addEventListener('resize',fit);setTimeout(fit,800);setTimeout(fit,2000);
+})();
+</script>
