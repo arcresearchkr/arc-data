@@ -157,7 +157,7 @@
 #doz_header_wrap{position:relative;z-index:20}#inline_header_normal ._section_bg_color{background-color:transparent!important}
 </style>
 <div id="arc-fs">
- <div class="hd"><div class="in"><h1 id="fs-h1">재무제표</h1><!-- 12/8 BK 위 메뉴 삭제 (아래 탭 맨 앞에 사업분석) --></div></div>
+ <div class="hd"><div class="in"><h1 id="fs-h1">기업정보</h1><!-- 12/8 BK 위 메뉴 삭제 (아래 탭 맨 앞에 사업분석) --></div></div>
  <div class="w">
   <div class="srch"><input id="fs-q" type="text" placeholder="회사명 또는 종목코드 검색" autocomplete="off"><div class="sug" id="fs-sug"></div></div>
   <div id="fs-main"><div class="empty">회사를 검색해 주세요</div></div>
@@ -171,7 +171,7 @@ var root=document.getElementById('arc-fs');
 var gm='fs';
 // 12/8 BK: 사업분석을 아래 탭 맨 앞으로. 위 메뉴는 그 탭으로 옮겨 가는 버튼
 root.querySelectorAll('.gm button').forEach(function(b){b.onclick=function(){sec=b.dataset.gm==='biz'?'biz':'fs';render()}});
-function syncGm(){gm=sec==='biz'?'biz':'fs';root.querySelectorAll('.gm button').forEach(function(x){x.classList.toggle('on',x.dataset.gm===gm)});document.getElementById('fs-h1').textContent=gm==='biz'?'사업요약':'재무제표';document.getElementById('fs-src').style.display=gm==='biz'?'none':''}
+function syncGm(){gm=sec==='biz'?'biz':'fs';root.querySelectorAll('.gm button').forEach(function(x){x.classList.toggle('on',x.dataset.gm===gm)});/* 12/8 BK 맨 위 제목은 '기업정보' 고정 */document.getElementById('fs-src').style.display=gm==='biz'?'none':''}
 var MKT=null,IDX=[],cur=null,sec='fs',mode='a',showAll=false,basis='c';
 var SLOTS=['var(--s1)','var(--s2)','var(--s3)','var(--s4)'];
 var AMT=[['rev','매출액'],['gp','매출총이익'],['op','영업이익'],['ni_own','지배순이익'],['ocf','영업현금흐름'],['capex','CAPEX'],['fcf','FCF'],['assets','자산총계'],['liab','부채총계'],['equity','자본총계'],['cash','현금']];
