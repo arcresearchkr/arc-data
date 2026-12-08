@@ -1,0 +1,68 @@
+{
+ "y": "2025",
+ "rd": "20260318",
+ "rn": "20260318001250",
+ "h": "미국 공장 매출 확대 속 '25년 매출 45,052억원(+11.5%)",
+ "ov": [
+  "자동차 내외장 부품(DOOR TRIM, CONSOLE, HEADLINING, BUMPER 등)과 소형 상용차용 SEAT 생산, 현대차 52.3%, 기아 33.7% 공급",
+  "국내와 유럽, 중국, 인도, 미국, 멕시코, 브라질에 종속법인 33개 운영, 지역별 매출 비중은 미국 31.2%, 한국 26.7%"
+ ],
+ "sub": {"u": "억원", "t": [
+  ["SEOYON E-HWA AUTOMOTIVE SLOVAKIA s.r.o.", "연결", "자동차부품의 제조 및 판매", 100.0, null, 86.6],
+  ["SEOYON E-HWA MANUFACTURING SAVANNAH, INC.", "연결", "자동차부품의 제조 및 판매", 100.0, null, -289.8],
+  ["SEOYON E-HWA INTERIOR SYSTEMS GEORGIA, INC.", "연결", "자동차부품의 제조 및 판매", 100.0, null, 87.9],
+  ["JIANGSU SEOYON E-HWA AUTOMOTIVE PARTS CO., LTD.", "연결", "자동차부품의 제조 및 판매", 100.0, null, -46.1],
+  ["SEOYON E-HWA SUMMIT AUTOMOTIVE INDIA PRIVATE LIMITED", "연결", "자동차부품의 제조 및 판매", 70.0, null, 113.2],
+  ["SEOYON E-HWA INTERIOR SYSTEMS ALABAMA, LLC", "연결", "자동차부품의 제조 및 판매", 100.0, null, 92.3],
+  ["SEOYON E-HWA AUTOMOTIVE MEXICO, S. DE R.L. DE C.V.", "연결", "자동차부품의 제조 및 판매", 99.99, null, -5.8],
+  ["SEOYON E-HWA TEXAS INC.", "연결", "자동차부품의 제조 및 판매", 100.0, null, -133.5],
+  ["ASSAN HANIL OTOMOTIV SANAYI VE TICARET ANONIM SIRKETI", "지분법", "자동차부품제조업", 40.0, null, 35.1],
+  ["BEIJING SEOYON E-HWA AUTOMOTIVE PARTS CO., LTD.", "지분법", "자동차부품제조업", 25.0, null, 11.3],
+  ["Summit Seoyon Business Development(Thailand) Company Limited", "지분법", "자동차부품 기술영업", 49.0, null, null],
+  ["PT. SUMMIT SEOYON AUTOMOTIVE INDONESIA", "지분법", "자동차부품제조업", 20.0, null, null]
+ ], "pt": ["연결 종속법인 33개 중 총자산 기준 주요 8개 수록, 지분율은 서연이화 직접 보유분(타법인출자 현황)", "순이익은 각 법인 별도 기준(타법인출자 현황), '25년 중 BEIJING SEOYON E-HWA 지분 25% 매각(50%→25%)"]},
+ "ds": null,
+ "pr": {
+  "u": "억원",
+  "t": [
+   ["자동차 부품", "DOOR TRIM, CONSOLE, LUGGAGE SIDE TRIM, HEADLINING, 상용차 SEAT, BUMPER, TAIL GATE TRIM, COWL TOP", 45052.5, 100.0]
+  ],
+  "pt": ["국내법인 DOOR TRIM 평균 가격 90,226원(+2.3%), SEAT 217,491원(+1.2%)"]
+ },
+ "rm": {
+  "u": "억원",
+  "t": [
+   ["사출, 발포류", "DOOR TRIM, 상용차 SEAT", null, null, "㈜덕진 外"],
+   ["감싸기류(원단 外)", "", null, null, "한진피엘㈜ 外"],
+   ["전장품", "", null, null, "엘에스오토모티브테크놀로지스 外"],
+   ["프레스, 용접(철판)", "", null, null, "광명산업 外"]
+  ],
+  "pt": ["원문에 원재료별 매입액, 가격 추이 미기재", "주요 원재료는 완성차 업체와 단가연동제 적용, 원재료 가격 변동이 손익에 미치는 영향은 거의 없다고 기재(회사 설명)"]
+ },
+ "sl": {
+  "u": "억원",
+  "h": ["구분", "'23", "'24", "'25"],
+  "t": [
+   ["현대자동차㈜", 19016.3, 21508.6, 23540.6],
+   ["기아㈜", 12074.2, 13658.8, 15186.6],
+   ["기타", 4652.1, 5248.0, 6325.4],
+   ["합계", 35742.7, 40415.3, 45052.5]
+  ],
+  "pt": [
+   "현대자동차 매출 23,541억원(+9.4%), 기아 15,187억원(+11.2%)",
+   "두 고객사 비중 86.0%, 기타 고객 매출 6,325억원(+20.5%)"
+  ]
+ },
+ "ex": {
+  "u": "억원",
+  "h": ["구분", "'23", "'24", "'25"],
+  "t": [
+   ["한국", 11148.7, 11035.7, 12016.1],
+   ["해외", 24594.0, 29379.6, 33036.4],
+   ["합계", 35742.7, 40415.3, 45052.5]
+  ],
+  "pt": ["사업장 소재 지역 기준 해외 비중 73.3%(+0.6%p), 미국 14,067억원(+22.7%)으로 비중 31.2%"]
+ },
+ "bl": null,
+ "nt": "원문 지역 구분은 사업장 소재지 기준. 수주잔고는 원문에서 기재 생략"
+}

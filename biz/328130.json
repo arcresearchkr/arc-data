@@ -1,0 +1,80 @@
+{
+ "y": "2025",
+ "rd": "20260323",
+ "rn": "20260323001574",
+ "h": "Cancer Screening 소프트웨어 매출 확대, '25년 매출 831억원(+53.4%)",
+ "ov": [
+  "딥러닝 기반 의료 AI 회사, 암 검진(Cancer Screening) 영상 판독 보조 Lunit INSIGHT, 유방암 검진 소프트웨어와 암 치료(Oncology) 바이오마커 분석 Lunit SCOPE 공급",
+  "'24년 5월 뉴질랜드 Volpara Health Technologies(현 Lunit International) 인수, '25년 매출 비중 해외 92%"
+ ],
+ "ds": [
+  ["Cancer Screening", "흉부 엑스레이(CXR), 유방촬영(MMG), 유방 단층촬영(DBT) 판독 보조 AI Lunit INSIGHT와 유방암 위험도 평가, 품질관리 소프트웨어, GE헬스케어, 필립스, 후지필름, 홀로직 등 파트너사와 미국, 일본 자회사 경유 판매, '25년 말 3,600개 이상 기관, 9,500명 이상 의료진 사용"],
+  ["Oncology", "조직병리 슬라이드 PD-L1 발현율 정량화, 면역항암제 반응 예측 Lunit SCOPE, 가던트헬스, CRO 등에 연구용으로 공급, 글로벌 상위 20위권 제약사 중 약 15개사와 공동 연구, 분석 수행"]
+ ],
+ "pr": {
+  "u": "억원",
+  "t": [
+   ["Cancer Screening 소프트웨어", "Lunit INSIGHT(CXR, MMG, DBT), 유방암 검진 소프트웨어, 플랫폼", 674.6, 81.16],
+   ["Cancer Screening 기타", "", 52.9, 6.36],
+   ["Oncology 용역", "Lunit SCOPE(PD-L1 TPS, CPS, IO Pan Cancer 등) 분석", 101.0, 12.15],
+   ["Oncology 기타", "", 2.7, 0.33]
+  ],
+  "pt": []
+ },
+ "rm": null,
+ "sl": {
+  "u": "억원",
+  "h": ["구분", "'23", "'24", "'25"],
+  "t": [
+   ["Cancer Screening 소프트웨어", 180.2, 462.1, 674.6],
+   ["Cancer Screening 기타", 3.3, 39.6, 52.9],
+   ["Oncology 용역", 61.1, 34.3, 101.0],
+   ["Oncology 기타", 5.8, 5.8, 2.7],
+   ["기타", 0.3, 0.0, null],
+   ["합계", 250.8, 541.8, 831.3]
+  ],
+  "pt": [
+   "Cancer Screening 소프트웨어 매출 675억원(+46.0%), 자회사 Lunit International 매출 507억원(+77.8%, '24년 5월 인수)",
+   "Oncology 용역 매출 101억원(+194.6%)으로 비중 12.15%(+5.8%p)"
+  ]
+ },
+ "ex": {
+  "u": "억원",
+  "h": ["구분", "'23", "'24", "'25"],
+  "t": [
+   ["내수", 37.9, 64.2, 63.3],
+   ["수출", 212.9, 477.6, 768.0],
+   ["합계", 250.8, 541.8, 831.3]
+  ],
+  "pt": [
+   "수출 768억원(+60.8%), 수출 비중 92.4%(+4.2%p)"
+  ]
+ },
+ "sub": {
+  "u": "억원",
+  "t": [
+   ["Lunit International Ltd. (뉴질랜드, 구 Volpara Health Technologies)", "연결", "응용소프트웨어 개발 및 공급업", 100.0, 506.5, -31.6],
+   ["Lunit Americas, Inc. (미국, 구 Volpara Health)", "연결", "응용소프트웨어 개발 및 공급업", 100.0, null, null],
+   ["Lunit USA, Inc. (미국)", "연결", "응용소프트웨어 개발 및 공급업", 100.0, 103.8, 6.3],
+   ["Lunit Europe Holdings B.V. (네덜란드)", "연결", "응용소프트웨어 개발 및 공급업", 100.0, null, -6.3],
+   ["Lunit Australia Pty Ltd. (호주)", "연결", "응용소프트웨어 개발 및 공급업", 100.0, null, null],
+   ["Lunit Europe GmbH (독일)", "연결", "응용소프트웨어 개발 및 공급업", 100.0, null, null],
+   ["Lunit Canada, Inc. (캐나다)", "연결", "응용소프트웨어 개발 및 공급업", 100.0, null, null],
+   ["Lunit Japan Inc. (일본)", "연결", "응용소프트웨어 개발 및 공급업", 100.0, null, -0.7]
+  ],
+  "pt": [
+   "연결 종속회사 13개(그 외 5개), 지분법 회사 없음, Lunit International 매출, 순이익은 하위 종속회사 포함 수치",
+   "'25년 Lunit Japan, Lunit Denmark, Lunit Canada 신규 설립"
+  ]
+ },
+ "bl": {
+  "u": "억원",
+  "h": ["구분", "수주총액", "수주잔고"],
+  "t": [
+   ["Cancer Screening AI Software, Server", 4.9, 4.9]
+  ],
+  "pt": [
+   "구독형 소프트웨어(SaaS) 수주총액 1.53억달러, 잔고 0.96억달러(~'31년), Lunit SCOPE 수주잔고 0.03억달러"
+  ]
+ }
+}

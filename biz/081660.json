@@ -1,0 +1,81 @@
+{
+ "y": "2025",
+ "rd": "20260318",
+ "rn": "20260318000916",
+ "h": "Titleist 매출 10.0% 증가 속 FILA 브랜드 감소, '25년 매출 44,686억원(+4.7%)",
+ "ov": [
+  "FILA 등 패션 브랜드(Misto 부문)와 골프용품 Acushnet(Titleist, FootJoy) 부문을 거느린 지주회사, '25.03 휠라홀딩스에서 미스토홀딩스로 사명 변경",
+  "지주회사 수입원은 자회사 배당, 경영자문료, '25년 연결 매출의 81.4%가 Acushnet 부문, 연결 종속회사 43개"
+ ],
+ "ds": [
+  ["Misto 부문", "FILA, Alife, Pairs 등 자체 브랜드와 K-패션 브랜드 라이선스, 유통, FILA 직접 사업은 한국(미스토코리아), 말레이시아(소매 비중 63.2%, 도매 26.9%), 해외 라이선스 로열티는 Misto Luxembourg, 중화권 K-패션 사업은 Misto Hong Kong 산하 법인"],
+  ["Acushnet 부문", "Titleist(골프공 Pro V1, Pro V1x, AVX, 클럽 GT, T-Series, Vokey SM10), FootJoy, Pinnacle, Scotty Cameron, KJUS 등 골프 브랜드, '25년 매출 25.59억달러(미국 59.5%, EMEA 14.0%, 한국 10.8%)"]
+ ],
+ "pr": {
+  "u": "억원",
+  "t": [
+   ["Acushnet: Titleist", "골프공, 골프클럽, 웨지, 퍼터", 27350.2, 61.2],
+   ["Acushnet: FootJoy", "골프화, 골프웨어, 장갑", 8105.3, 18.1],
+   ["Acushnet: 기타", "", 935.2, 2.1],
+   ["Misto: FILA 브랜드", "스포츠 신발, 의류, 용품, 상표권 로열티", 6670.8, 14.9],
+   ["Misto: 그 외 브랜드", "Alife, Pairs 등 자체 브랜드, K-패션 라이선스, 유통", 1624.9, 3.6]
+  ],
+  "pt": [
+   "원문상 공시대상 기간 중 수익성에 영향을 줄 상품 가격 변동은 없음"
+  ]
+ },
+ "rm": {
+  "u": "억원",
+  "t": [],
+  "pt": [
+   "Misto 부문은 생산설비 없이 전량 OEM 외주가공, Acushnet 부문은 원유가격 등락과 원재료 수급으로 가격 변동 미기재",
+   "'25년 말 원재료 및 저장품 재고 1,817.6억원, 이 중 Acushnet 부문 1,814.1억원"
+  ]
+ },
+ "sl": {
+  "u": "억원",
+  "h": ["구분", "'23", "'24", "'25"],
+  "t": [
+   ["Misto: 상품판매", 8168.2, 8501.0, 7621.4],
+   ["Misto: 로열티수익 등", 803.3, 672.2, 674.3],
+   ["Acushnet: 상품판매", 31094.8, 33514.2, 36390.8],
+   ["합계", 40066.3, 42687.4, 44686.5]
+  ],
+  "pt": [
+   "Acushnet 부문 매출 36,390.8억원(+8.6%)으로 비중 81.4%, 전년 대비 2.9%p 상승",
+   "Misto 부문 매출 8,295.7억원(-9.6%), FILA 브랜드 6,670.8억원(-19.3%), 그 외 브랜드 1,624.9억원(+79.5%)"
+  ]
+ },
+ "ex": {
+  "u": "억원",
+  "h": ["구분", "'23", "'24", "'25"],
+  "t": [
+   ["한국", 6895.3, 6804.7, 6724.1],
+   ["한국 외 지역", 33170.9, 35882.8, 37962.4],
+   ["합계", 40066.3, 42687.4, 44686.5]
+  ],
+  "pt": [
+   "한국 외 지역 매출 37,962.4억원(+5.8%), 비중 85.0%로 0.9%p 상승"
+  ]
+ },
+ "sub": {
+  "u": "억원",
+  "t": [
+   ["Acushnet Company (미국)", "연결", "Manufacturing/Sales/Distribution", null, null, null],
+   ["Acushnet Holdings Corp. (미국)", "연결", "Holding Company", null, null, null],
+   ["Acushnet International Inc. (미국)", "연결", "Holding Company", null, null, null],
+   ["GLBH Holdings S.a.r.l. (룩셈부르크)", "연결", "Holding Company", 100.0, null, 726.8],
+   ["매그너스홀딩스", "연결", "Holding Company", 100.0, null, 1797.3],
+   ["Misto Luxembourg SARL (룩셈부르크)", "연결", "Fila 상표권 소유 및 관리법인", null, null, null],
+   ["미스토코리아", "연결", "신발, 의류 및 기타 관련 제품의 판매 및 관련부문", 100.0, null, 679.4],
+   ["Acushnet Europe Limited (영국)", "연결", "Sales/Distribution", null, null, null],
+   ["Acushnet Netherlands Manufacturing B.V. (네덜란드)", "연결", "Manufacturing", null, null, null],
+   ["아쿠쉬네트코리아", "연결", "Sales/Distribution", null, null, null]
+  ],
+  "pt": [
+   "연결 종속회사 43개(그 외 33개, 주요종속회사 Acushnet Japan, Misto U.S.A., Misto Hong Kong 포함), 지분법 회사 없음",
+   "Acushnet Holdings Corp.는 매그너스홀딩스가 약 51% 보유, 간접 보유 자회사 지분율은 원문 미기재, 순이익은 타법인출자 현황의 최근 사업연도 당기순손익"
+  ]
+ },
+ "bl": null
+}
