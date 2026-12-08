@@ -179,12 +179,19 @@ var RPT={},TABN={biz:'사업요약',fs:'재무제표',iv:'투자지표',disc:'�
 (function(){var f=document.querySelector('form[id^="addForm"]');if(!f)return;var w=f.closest('[doz_type="widget"]')||f;var r=w.closest('[doz_type="row"]');((r&&!r.contains(root))?r:w).style.setProperty('display','none','important')})();   // 아임웹 CSS 가 !important 로 덮어서
 function rptSync(){var b=document.getElementById('fs-rpt');if(!b)return;var f=document.querySelector('form[id^="addForm"]');b.style.display=(cur&&f&&window.SITE_FORM)?'':'none';var done=cur&&RPT[cur.c];document.getElementById('fs-rptb').disabled=!!done;document.getElementById('fs-rptm').textContent=done?'접수되었습니다. 확인 후 수정하겠습니다.':''}
 document.getElementById('fs-rptb').onclick=function(){
- var f=document.querySelector('form[id^="addForm"]');if(!cur||!f||!window.SITE_FORM)return;
+ var f=document.querySelector('form[id^="addForm"]');if(!cur||!f||!window.SITE_FORM||!window.jQuery)return;
  var t=f.querySelector('textarea, input[type="text"]');if(!t)return;
- var n=new Date();t.value=cur.n+' ('+cur.c+') '+(TABN[sec]||sec)+' 탭 오류 신고, '+(n.getMonth()+1)+'/'+n.getDate()+' '+n.getHours()+':'+('0'+n.getMinutes()).slice(-2);
- try{SITE_FORM.submit(f.id.replace('addForm',''))}catch(e){document.getElementById('fs-rptm').textContent='잠시 후 다시 시도해 주세요.';return}
- [400,1200,2500].forEach(function(ms){setTimeout(function(){try{SITE_FORM.hideModal()}catch(e){}},ms)});
- RPT[cur.c]=1;rptSync();
+ var c=cur,b=this,m=document.getElementById('fs-rptm'),n=new Date();b.disabled=true;m.textContent='보내는 중';
+ t.value=c.n+' ('+c.c+') '+(TABN[sec]||sec)+' 탭 오류 신고, '+(n.getMonth()+1)+'/'+n.getDate()+' '+n.getHours()+':'+('0'+n.getMinutes()).slice(-2);
+ function fail(){m.textContent='잠시 후 다시 시도해 주세요.';b.disabled=false}
+ // 아임웹 작성 토큰은 한 번 쓰면 끝 -> 보낼 때마다 새로 받음. 결과는 form_add.cm 응답으로 확인
+ var go=function(){
+  var done=false;jQuery(document).one('ajaxComplete',function(e,x,o){if(!o||String(o.url).indexOf('form_add.cm')<0)return;done=true;var r=x&&x.responseJSON;
+   [0,300,1200].forEach(function(ms){setTimeout(function(){try{SITE_FORM.hideModal()}catch(_){}},ms)});
+   if(r&&r.msg==='SUCCESS'){RPT[c.c]=1;rptSync()}else fail()});
+  try{SITE_FORM.submit(f.id.replace('addForm',''))}catch(_){fail()}
+  setTimeout(function(){if(!done)fail()},15000)};
+ if(window.TOKEN&&TOKEN.makeToken){TOKEN.makeToken(3600,'form',function(tk,key){var a=f.querySelector('input[name="write_token"]'),k=f.querySelector('input[name="write_token_key"]');if(a&&tk)a.value=tk;if(k&&key)k.value=key;go()})}else go();
 };
 function syncGm(){rptSync();gm=sec==='biz'?'biz':'fs';root.querySelectorAll('.gm button').forEach(function(x){x.classList.toggle('on',x.dataset.gm===gm)});/* 12/8 BK 맨 위 제목은 '기업정보' 고정 */document.getElementById('fs-src').style.display=gm==='biz'?'none':''}
 var MKT=null,IDX=[],cur=null,sec='fs',mode='a',showAll=false,basis='c';
