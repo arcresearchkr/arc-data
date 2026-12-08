@@ -728,7 +728,10 @@ inp.addEventListener('keydown',function(e){
  else if(e.key==='Enter'){var x=hits[hi>=0?hi:0];if(x)pick(x)}
 });
 inp.addEventListener('blur',function(){setTimeout(function(){sug.style.display='none'},150)});
-function pick(x){sug.style.display='none';inp.value=x[1];inp.blur();open(x[0])}
+// 12/8 BK: 검색 뒤에도 커서를 검색란에 두고 글자를 선택해 둠 -> 바로 다음 종목 입력 (휴대폰은 자판이 화면을 가려서 예전처럼 닫음)
+function pick(x){sug.style.display='none';inp.value=x[1];open(x[0]);
+ if(window.matchMedia('(hover: none), (max-width: 760px)').matches){inp.blur();return}
+ setTimeout(function(){try{inp.focus({preventScroll:true});inp.select()}catch(e){}},0)}
 function open(c){
  $('#fs-main').innerHTML='<div class="empty">불러오는 중</div>';
  loadCo(c).then(function(d){if(!d)throw 0;cur=d;showAll=false;render()}).catch(function(e){if(window.console)console.error(e);$('#fs-main').innerHTML='<div class="empty">자료를 불러오지 못했습니다</div>'});
