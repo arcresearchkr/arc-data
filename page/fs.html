@@ -167,7 +167,9 @@
 var SRC={"base": "https://raw.githubusercontent.com/arcresearchkr/arc-data/main/", "first": "005930"};
 var root=document.getElementById('arc-fs');
 var gm='fs';
-root.querySelectorAll('.gm button').forEach(function(b){b.onclick=function(){gm=b.dataset.gm;root.querySelectorAll('.gm button').forEach(function(x){x.classList.toggle('on',x===b)});document.getElementById('fs-h1').textContent=b.textContent;document.getElementById('fs-src').style.display=gm==='biz'?'none':'';render()}});
+// 12/8 BK: 사업분석을 아래 탭 맨 앞으로. 위 메뉴는 그 탭으로 옮겨 가는 버튼
+root.querySelectorAll('.gm button').forEach(function(b){b.onclick=function(){sec=b.dataset.gm==='biz'?'biz':'fs';render()}});
+function syncGm(){gm=sec==='biz'?'biz':'fs';root.querySelectorAll('.gm button').forEach(function(x){x.classList.toggle('on',x.dataset.gm===gm)});document.getElementById('fs-h1').textContent=gm==='biz'?'사업분석':'재무제표';document.getElementById('fs-src').style.display=gm==='biz'?'none':''}
 var MKT=null,IDX=[],cur=null,sec='fs',mode='a',showAll=false,basis='c';
 var SLOTS=['var(--s1)','var(--s2)','var(--s3)','var(--s4)'];
 var AMT=[['rev','매출액'],['gp','매출총이익'],['op','영업이익'],['ni_own','지배순이익'],['ocf','영업현금흐름'],['capex','CAPEX'],['fcf','FCF'],['assets','자산총계'],['liab','부채총계'],['equity','자본총계'],['cash','현금']];
@@ -232,12 +234,13 @@ function withYtd(d){
 }
 function render(){
  var d=cur;if(!d)return;
- if(gm==='biz'){$('#fs-main').innerHTML='<div class="top"><div class="th">'+head(d)+'</div></div><div id="fs-biz"><div class="empty">불러오는 중</div></div>';bind();bizRender(d);return}   // 12/6 BK: 상단 메뉴, 사업보고서 '사업의 내용' 요약
+ syncGm();   // 12/6 BK: 상단 메뉴, 사업보고서 '사업의 내용' 요약
  if(!d.sep)basis='c';
  var D=basis==='s'?d.sep:d;
  var ytd=mode==='a'?withYtd(D):null;
  var s=ytd?ytd.d.a:D[mode];
- var st3='<div class="tabs sec">'+[['fs','재무제표'],['iv','투자지표'],['disc','최근 공시']].map(function(x){return'<button data-s="'+x[0]+'" class="'+(sec===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div>';
+ var st3='<div class="tabs sec">'+[['biz','사업분석'],['fs','재무제표'],['iv','투자지표'],['disc','최근 공시']].map(function(x){return'<button data-s="'+x[0]+'" class="'+(sec===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div>';
+ if(sec==='biz'){$('#fs-main').innerHTML=top(d,st3)+'<div id="fs-biz"><div class="empty">불러오는 중</div></div>';bind();bizRender(d);return}   // 12/8 BK: 사업분석 탭
  var hc=hasCons(d.a)||hasCons(d.q);   // 12/5 BK: 연결이 없는 회사는 연결 버튼을 끄고 별도만 켜 둠
  var bt=d.sep?'<div class="tabs bs"><button data-b="c" class="'+(basis==='c'?'on':'')+'">연결</button><button data-b="s" class="'+(basis==='s'?'on':'')+'">별도</button></div>':
   '<div class="tabs bs"><button data-b="c" class="'+(hc?'on':'')+'"'+(hc?'':' disabled title="연결재무제표 없음"')+'>연결</button><button data-b="s" class="'+(hc?'':'on')+'"'+(hc?' disabled':'')+'>별도</button></div>';
@@ -435,7 +438,7 @@ var BIZ={};
 function bizRender(d){
  var el=$('#fs-biz');if(!el)return;
  var x=BIZ[d.c];
- if(x===undefined){(SRC.biz?Promise.resolve(SRC.biz[d.c]||null):getJSON(SRC.base+'biz/'+d.c+'.json').catch(function(){return null})).then(function(v){BIZ[d.c]=v;if(cur===d&&gm==='biz')bizRender(d)});return}
+ if(x===undefined){(SRC.biz?Promise.resolve(SRC.biz[d.c]||null):getJSON(SRC.base+'biz/'+d.c+'.json').catch(function(){return null})).then(function(v){BIZ[d.c]=v;if(cur===d&&sec==='biz')bizRender(d)});return}
  if(!x){el.innerHTML='<div class="empty">사업분석 자료를 준비 중입니다</div>';return}
  // 12/6 BK 새 형식: 기업 개요, 주요 제품 및 서비스, 원재료와 가격, 매출 실적, 수주잔고(있으면)
  function nf(v,u,dc){if(v==null||v==='')return'';if(typeof v!=='number')return esc(v);return u==='조원'||dc?v.toFixed(1).replace(/\B(?=(\d{3})+(?!\d))/g,','):Math.round(v).toLocaleString('ko-KR')}
@@ -576,7 +579,7 @@ function info(d){
 }
 function hasCons(s){return s.b.indexOf('연결')>=0}
 function head(d){
- return '<div class="co"><h2>'+esc(d.n)+'</h2><span>'+d.c+'<i class="vb">|</i>'+esc(d.m)+'</span>'+(gm==='biz'?'<button class="gogm" data-to="fs">재무제표 보러가기 <b>→</b></button>':'<button class="gogm" data-to="biz">사업내용 보러가기 <b>→</b></button>')+'</div>'+   // 12/8 BK 작은 이동 버튼
+ return '<div class="co"><h2>'+esc(d.n)+'</h2><span>'+d.c+'<i class="vb">|</i>'+esc(d.m)+'</span>'+'</div>'+   // 12/8 BK: 이동 버튼 대신 사업분석 탭
   (d.fye!==12?'<p class="note">'+d.fye+'월 결산</p>':'');   // 12/5 BK: '최근 보고서' 줄 삭제 (12월 결산 아닌 회사만 결산월 표기)
 }
 function chips(list,grp,o,keep){
