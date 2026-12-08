@@ -585,7 +585,7 @@ function pxLine(d){   // 12/8 BK: 종목명 밑에 종가, 등락폭, 등락률 
  var m=MKT&&MKT.v[d.c],p=MKT&&MKT.pc&&MKT.pc[d.c];if(!m)return'';
  var h='<div class="pxl"><b>'+m[0].toLocaleString('ko-KR')+'</b>';
  if(p){var x=m[0]-p,r=x/p*100,c=x>0?'up':x<0?'dn':'eq';h+='<span class="'+c+'">'+(x>0?'▲ ':x<0?'▼ ':'')+Math.abs(x).toLocaleString('ko-KR')+' ('+(x>0?'+':x<0?'-':'')+Math.abs(r).toFixed(2)+'%)</span>'}
- var k=MKT.d?MKT.d.split('-'):null;if(k)h+='<small>'+k[1]+'.'+k[2]+' 종가</small>';
+ h+='<small>정규장 종가</small>';   // 12/8 BK '12.08 종가 -> 정규장 종가'
  return h+'</div>';
 }
 function head(d){
