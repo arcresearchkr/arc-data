@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-09 18:40",
- "price_date": "2026-12-09",
+ "updated": "2026-12-10 18:40",
+ "price_date": "2026-12-10",
  "upcoming": [
   {
    "name": "엔키화이트햇",
@@ -310,13 +310,13 @@
   {
    "name": "데스틴파워",
    "corp_code": "01135039",
-   "rcept": "20261201000242",
+   "rcept": "20261210000521",
    "filed": "20261028",
-   "updated": "20261201",
+   "updated": "20261210",
    "sub0": "2026-12-11",
    "sub1": "2026-12-14",
    "pay": "2026-12-16",
-   "price": 8000.0,
+   "price": 6000.0,
    "shares": 2200000.0,
    "amount": 17600000000.0,
    "method": "일반공모",
@@ -331,39 +331,44 @@
     8000.0,
     11000.0
    ],
-   "final": null,
-   "demand_ratio": null,
-   "lock_pct": null,
-   "listed_shares": 14559425.0,
+   "final": 6000.0,
+   "demand_ratio": 217.0,
+   "lock_pct": 1.9,
+   "listed_shares": 14373425.0,
    "float": [
     [
      0,
-     40.12,
+     39.25,
      null
     ],
     [
      1,
-     50.39,
+     49.65,
      null
     ],
     [
      2,
-     66.99,
+     66.46,
      null
     ],
     [
      3,
-     74.74,
+     74.28,
+     null
+    ],
+    [
+     6,
+     74.42,
      null
     ],
     [
      12,
-     75.75,
+     75.44,
      null
     ],
     [
      24,
-     84.36,
+     84.15,
      null
     ],
     [
@@ -372,49 +377,56 @@
      null
     ]
    ],
-   "list_date": null,
-   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201000242",
+   "list_date": "2026-12-22",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000521",
    "unlock": [
     {
      "mo": 1,
-     "sh": 10.270000000000003,
+     "sh": 10.399999999999999,
      "pct": 0.0,
-     "date": null,
+     "date": "2027-01-22",
      "vol_x": null
     },
     {
      "mo": 2,
-     "sh": 16.599999999999994,
+     "sh": 16.809999999999995,
      "pct": 0.0,
-     "date": null,
+     "date": "2027-02-22",
      "vol_x": null
     },
     {
      "mo": 3,
-     "sh": 7.75,
+     "sh": 7.820000000000007,
      "pct": 0.0,
-     "date": null,
+     "date": "2027-03-22",
+     "vol_x": null
+    },
+    {
+     "mo": 6,
+     "sh": 0.14000000000000057,
+     "pct": 0.0,
+     "date": "2027-06-22",
      "vol_x": null
     },
     {
      "mo": 12,
-     "sh": 1.0100000000000051,
+     "sh": 1.019999999999996,
      "pct": 0.0,
-     "date": null,
+     "date": "2027-12-22",
      "vol_x": null
     },
     {
      "mo": 24,
-     "sh": 8.61,
+     "sh": 8.710000000000008,
      "pct": 0.0,
-     "date": null,
+     "date": "2028-12-22",
      "vol_x": null
     },
     {
      "mo": 36,
-     "sh": 15.64,
+     "sh": 15.849999999999994,
      "pct": 0.0,
-     "date": null,
+     "date": "2029-12-22",
      "vol_x": null
     }
    ],
@@ -571,76 +583,6 @@
     }
    ],
    "float0": 4166180.0
-  },
-  {
-   "name": "KTE",
-   "corp_code": "00208709",
-   "rcept": "20261112000478",
-   "filed": "20261028",
-   "updated": "20261112",
-   "sub0": "2026-12-14",
-   "sub1": "2026-12-15",
-   "pay": "2026-12-17",
-   "price": 19000.0,
-   "shares": 2816000.0,
-   "amount": 53504000000.0,
-   "method": "일반공모",
-   "lead": [
-    "NH투자증권"
-   ],
-   "co": [],
-   "old_pct": 0,
-   "spac": false,
-   "stock": "",
-   "band": [
-    19000.0,
-    23000.0
-   ],
-   "final": null,
-   "demand_ratio": null,
-   "lock_pct": null,
-   "listed_shares": 11268631.0,
-   "float": [
-    [
-     0,
-     2816000.0,
-     2816000.0
-    ],
-    [
-     3,
-     1052631.0,
-     3868631.0
-    ],
-    [
-     6,
-     2485244.0,
-     6353875.0
-    ],
-    [
-     30,
-     4446146.0,
-     11268631.0
-    ]
-   ],
-   "list_date": null,
-   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000478",
-   "unlock": [
-    {
-     "mo": 6,
-     "sh": 1432613.0,
-     "pct": 12.71,
-     "date": null,
-     "vol_x": null
-    },
-    {
-     "mo": 30,
-     "sh": 1960902.0,
-     "pct": 17.4,
-     "date": null,
-     "vol_x": null
-    }
-   ],
-   "float0": 2816000.0
   },
   {
    "name": "피지티",
@@ -1137,14 +1079,14 @@
    "list_date": "2026-12-03",
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261123000371",
    "price_filed": 2000.0,
-   "avg_vol": 535853,
+   "avg_vol": 451497,
    "code": "0231Y0",
    "listed": "2026-12-03",
    "open": 2400.0,
    "close1": 1872.0,
-   "cur": 1879.0,
+   "cur": 1881.0,
    "high": 2705.0,
-   "ret": -6.0,
+   "ret": -5.9,
    "open_ret": 20.0,
    "unlock": [],
    "float0": null
@@ -1229,14 +1171,14 @@
    "list_date": "2026-11-30",
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261117000109",
    "price_filed": 19000.0,
-   "avg_vol": 890035,
+   "avg_vol": 816065,
    "code": "0175C0",
    "listed": "2026-11-30",
    "open": 14050.0,
    "close1": 13690.0,
-   "cur": 10080.0,
+   "cur": 9850.0,
    "high": 17500.0,
-   "ret": -46.9,
+   "ret": -48.2,
    "open_ret": -26.1,
    "unlock": [
     {
@@ -1244,7 +1186,7 @@
      "sh": 704219.0,
      "pct": 11.94,
      "date": "2026-12-30",
-     "vol_x": 0.8
+     "vol_x": 0.9
     },
     {
      "mo": 2,
@@ -1258,7 +1200,7 @@
      "sh": 454094.0,
      "pct": 7.7,
      "date": "2027-02-28",
-     "vol_x": 0.5
+     "vol_x": 0.6
     },
     {
      "mo": 4,
@@ -1286,7 +1228,7 @@
      "sh": 1186472.0,
      "pct": 20.12,
      "date": "2029-11-30",
-     "vol_x": 1.3
+     "vol_x": 1.5
     }
    ],
    "float0": 36.76
@@ -1364,14 +1306,14 @@
    "list_date": "2026-11-24",
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261110000253",
    "price_filed": 7000.0,
-   "avg_vol": 1992063,
+   "avg_vol": 1849588,
    "code": "498150",
    "listed": "2026-11-24",
    "open": 5930.0,
    "close1": 4230.0,
-   "cur": 2945.0,
+   "cur": 2905.0,
    "high": 6700.0,
-   "ret": -57.9,
+   "ret": -58.5,
    "open_ret": -15.3,
    "unlock": [
     {
@@ -1379,21 +1321,21 @@
      "sh": 4537926.0,
      "pct": 31.64,
      "date": "2026-12-24",
-     "vol_x": 2.3
+     "vol_x": 2.5
     },
     {
      "mo": 2,
      "sh": 1248860.0,
      "pct": 8.71,
      "date": "2027-01-24",
-     "vol_x": 0.6
+     "vol_x": 0.7
     },
     {
      "mo": 3,
      "sh": 476689.0,
      "pct": 3.32,
      "date": "2027-02-24",
-     "vol_x": 0.2
+     "vol_x": 0.3
     },
     {
      "mo": 6,
@@ -1414,7 +1356,7 @@
      "sh": 3120500.0,
      "pct": 21.76,
      "date": "2029-11-24",
-     "vol_x": 1.6
+     "vol_x": 1.7
     }
    ],
    "float0": 34.01
@@ -1487,14 +1429,14 @@
    "list_date": "2026-11-20",
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261109000048",
    "price_filed": 4700.0,
-   "avg_vol": 10492766,
+   "avg_vol": 10045836,
    "code": "271160",
    "listed": "2026-11-20",
    "open": 10130.0,
    "close1": 6050.0,
-   "cur": 7860.0,
+   "cur": 7550.0,
    "high": 11300.0,
-   "ret": 37.9,
+   "ret": 32.5,
    "open_ret": 77.7,
    "unlock": [
     {
@@ -1608,14 +1550,14 @@
    "list_date": "2026-11-18",
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261104000314",
    "price_filed": 17600.0,
-   "avg_vol": 8181454,
+   "avg_vol": 7901969,
    "code": "471800",
    "listed": "2026-11-18",
    "open": 15100.0,
    "close1": 13320.0,
-   "cur": 20700.0,
+   "cur": 19670.0,
    "high": 22450.0,
-   "ret": 17.6,
+   "ret": 11.8,
    "open_ret": -14.2,
    "unlock": [
     {
@@ -1702,14 +1644,14 @@
    "list_date": "2026-11-17",
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029000504",
    "price_filed": 12000.0,
-   "avg_vol": 1019424,
+   "avg_vol": 980110,
    "code": "493260",
    "listed": "2026-11-17",
    "open": 31000.0,
    "close1": 18170.0,
-   "cur": 7740.0,
+   "cur": 7820.0,
    "high": 34850.0,
-   "ret": -35.5,
+   "ret": -34.8,
    "open_ret": 158.3,
    "unlock": [],
    "float0": null
@@ -1787,14 +1729,14 @@
    "list_date": "2026-11-16",
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261103000312",
    "price_filed": 11000.0,
-   "avg_vol": 1813199,
+   "avg_vol": 1740082,
    "code": "345290",
    "listed": "2026-11-16",
    "open": 16170.0,
    "close1": 9200.0,
-   "cur": 7070.0,
+   "cur": 7280.0,
    "high": 16500.0,
-   "ret": -35.7,
+   "ret": -33.8,
    "open_ret": 47.0,
    "unlock": [
     {
@@ -1844,7 +1786,7 @@
      "sh": 6398051.0,
      "pct": 44.18,
      "date": "2029-05-16",
-     "vol_x": 3.5
+     "vol_x": 3.7
     }
    ],
    "float0": 34.81
@@ -1881,14 +1823,14 @@
    "list_date": "2026-11-12",
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030000467",
    "price_filed": 8000.0,
-   "avg_vol": 1817103,
+   "avg_vol": 1742451,
    "code": "493410",
    "listed": "2026-11-12",
    "open": 7620.0,
    "close1": 4810.0,
-   "cur": 3580.0,
+   "cur": 3795.0,
    "high": 7900.0,
-   "ret": -55.2,
+   "ret": -52.6,
    "open_ret": -4.7,
    "unlock": [],
    "float0": null
@@ -1961,14 +1903,14 @@
    "list_date": "2026-11-11",
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030000396",
    "price_filed": 16400.0,
-   "avg_vol": 525474,
+   "avg_vol": 399855,
    "code": "0153R0",
    "listed": "2026-11-11",
    "open": 16000.0,
    "close1": 11780.0,
-   "cur": 5420.0,
+   "cur": 5350.0,
    "high": 17370.0,
-   "ret": -67.0,
+   "ret": -67.4,
    "open_ret": -2.4,
    "unlock": [
     {
@@ -1976,7 +1918,7 @@
      "sh": 3244703.0,
      "pct": 27.12,
      "date": "2026-12-11",
-     "vol_x": 6.2
+     "vol_x": 8.1
     },
     {
      "mo": 2,
@@ -2004,14 +1946,14 @@
      "sh": 115855.0,
      "pct": 0.97,
      "date": "2028-05-11",
-     "vol_x": 0.2
+     "vol_x": 0.3
     },
     {
      "mo": 30,
      "sh": 4739700.0,
      "pct": 39.61,
      "date": "2029-05-11",
-     "vol_x": 9.0
+     "vol_x": 11.9
     }
    ],
    "float0": 30.33
@@ -2089,14 +2031,14 @@
    "list_date": "2026-11-10",
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030000113",
    "price_filed": 26500.0,
-   "avg_vol": 521378,
+   "avg_vol": 495049,
    "code": "0162D0",
    "listed": "2026-11-10",
    "open": 51100.0,
    "close1": 29400.0,
-   "cur": 17290.0,
+   "cur": 19410.0,
    "high": 57300.0,
-   "ret": -34.8,
+   "ret": -26.8,
    "open_ret": 92.8,
    "unlock": [
     {
@@ -2111,7 +2053,7 @@
      "sh": 277056.0,
      "pct": 2.99,
      "date": "2027-01-10",
-     "vol_x": 0.5
+     "vol_x": 0.6
     },
     {
      "mo": 3,
@@ -2132,21 +2074,21 @@
      "sh": 831000.0,
      "pct": 8.96,
      "date": "2028-05-10",
-     "vol_x": 1.6
+     "vol_x": 1.7
     },
     {
      "mo": 24,
      "sh": 225000.0,
      "pct": 2.43,
      "date": "2028-11-10",
-     "vol_x": 0.4
+     "vol_x": 0.5
     },
     {
      "mo": 30,
      "sh": 4485000.0,
      "pct": 48.38,
      "date": "2029-05-10",
-     "vol_x": 8.6
+     "vol_x": 9.1
     }
    ],
    "float0": 29.49
@@ -2180,14 +2122,14 @@
    "list_date": "2026-11-04",
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261022000373",
    "price_filed": 2000.0,
-   "avg_vol": 43889,
+   "avg_vol": 41528,
    "code": "0222E0",
    "listed": "2026-11-04",
    "open": 2580.0,
    "close1": 1863.0,
-   "cur": 1879.0,
+   "cur": 1877.0,
    "high": 3685.0,
-   "ret": -6.0,
+   "ret": -6.2,
    "open_ret": 29.0,
    "unlock": [],
    "float0": null
@@ -2260,14 +2202,14 @@
    "list_date": "2026-11-04",
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261021000363",
    "price_filed": 12400.0,
-   "avg_vol": 466934,
+   "avg_vol": 416051,
    "code": "495910",
    "listed": "2026-11-04",
    "open": 15890.0,
    "close1": 9890.0,
-   "cur": 3530.0,
+   "cur": 3545.0,
    "high": 20700.0,
-   "ret": -71.5,
+   "ret": -71.4,
    "open_ret": 28.1,
    "unlock": [
     {
@@ -2275,28 +2217,28 @@
      "sh": 1056600.0,
      "pct": 7.58,
      "date": "2026-12-04",
-     "vol_x": 2.3
+     "vol_x": 2.5
     },
     {
      "mo": 2,
      "sh": 544448.0,
      "pct": 3.91,
      "date": "2027-01-04",
-     "vol_x": 1.2
+     "vol_x": 1.3
     },
     {
      "mo": 3,
      "sh": 229906.0,
      "pct": 1.65,
      "date": "2027-02-04",
-     "vol_x": 0.5
+     "vol_x": 0.6
     },
     {
      "mo": 6,
      "sh": 22000.0,
      "pct": 0.16,
      "date": "2027-05-04",
-     "vol_x": 0.0
+     "vol_x": 0.1
     },
     {
      "mo": 12,
@@ -2310,7 +2252,7 @@
      "sh": 6823646.0,
      "pct": 48.96,
      "date": "2029-11-04",
-     "vol_x": 14.6
+     "vol_x": 16.4
     }
    ],
    "float0": 37.62
@@ -2383,14 +2325,14 @@
    "list_date": "2026-11-03",
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261021000334",
    "price_filed": 19000.0,
-   "avg_vol": 721439,
+   "avg_vol": 567739,
    "code": "0147B0",
    "listed": "2026-11-03",
    "open": 19000.0,
    "close1": 14220.0,
-   "cur": 11100.0,
+   "cur": 11120.0,
    "high": 28350.0,
-   "ret": -41.6,
+   "ret": -41.5,
    "open_ret": 0.0,
    "unlock": [
     {
@@ -2398,14 +2340,14 @@
      "sh": 754678.0,
      "pct": 5.18,
      "date": "2026-12-03",
-     "vol_x": 1.0
+     "vol_x": 1.3
     },
     {
      "mo": 3,
      "sh": 807315.0,
      "pct": 5.54,
      "date": "2027-02-03",
-     "vol_x": 1.1
+     "vol_x": 1.4
     },
     {
      "mo": 6,
@@ -2419,21 +2361,21 @@
      "sh": 549400.0,
      "pct": 3.77,
      "date": "2027-11-03",
-     "vol_x": 0.8
+     "vol_x": 1.0
     },
     {
      "mo": 24,
      "sh": 3630000.0,
      "pct": 24.92,
      "date": "2028-11-03",
-     "vol_x": 5.0
+     "vol_x": 6.4
     },
     {
      "mo": 36,
      "sh": 3630000.0,
      "pct": 24.92,
      "date": "2029-11-03",
-     "vol_x": 5.0
+     "vol_x": 6.4
     }
    ],
    "float0": 35.51
@@ -2501,14 +2443,14 @@
    "list_date": "2026-11-02",
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261021000239",
    "price_filed": 17000.0,
-   "avg_vol": 461131,
+   "avg_vol": 300825,
    "code": "359410",
    "listed": "2026-11-02",
    "open": 21350.0,
    "close1": 21500.0,
-   "cur": 6110.0,
+   "cur": 6190.0,
    "high": 37400.0,
-   "ret": -64.1,
+   "ret": -63.6,
    "open_ret": 25.6,
    "unlock": [
     {
@@ -2516,21 +2458,21 @@
      "sh": 58823.0,
      "pct": 0.65,
      "date": "2027-02-02",
-     "vol_x": 0.1
+     "vol_x": 0.2
     },
     {
      "mo": 6,
      "sh": 522600.0,
      "pct": 5.77,
      "date": "2027-05-02",
-     "vol_x": 1.1
+     "vol_x": 1.7
     },
     {
      "mo": 30,
      "sh": 5604240.0,
      "pct": 61.88,
      "date": "2029-05-02",
-     "vol_x": 12.2
+     "vol_x": 18.6
     }
    ],
    "float0": 31.7
@@ -2567,14 +2509,14 @@
    "list_date": "2026-10-30",
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261020000360",
    "price_filed": 9000.0,
-   "avg_vol": 765471,
+   "avg_vol": 606090,
    "code": "420610",
    "listed": "2026-10-30",
    "open": 19290.0,
    "close1": 31000.0,
-   "cur": 7780.0,
+   "cur": 7910.0,
    "high": 35350.0,
-   "ret": -13.6,
+   "ret": -12.1,
    "open_ret": 114.3,
    "unlock": [],
    "float0": null
@@ -2642,14 +2584,14 @@
    "list_date": "2026-10-30",
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261019000283",
    "price_filed": 15000.0,
-   "avg_vol": 207755,
+   "avg_vol": 180026,
    "code": "439270",
    "listed": "2026-10-30",
    "open": 12000.0,
    "close1": 9360.0,
-   "cur": 4675.0,
+   "cur": 4760.0,
    "high": 12700.0,
-   "ret": -68.8,
+   "ret": -68.3,
    "open_ret": -20.0,
    "unlock": [
     {
@@ -2657,35 +2599,35 @@
      "sh": 722561.0,
      "pct": 5.5,
      "date": "2026-12-30",
-     "vol_x": 3.5
+     "vol_x": 4.0
     },
     {
      "mo": 3,
      "sh": 631077.0,
      "pct": 4.81,
      "date": "2027-01-30",
-     "vol_x": 3.0
+     "vol_x": 3.5
     },
     {
      "mo": 6,
      "sh": 425910.0,
      "pct": 3.24,
      "date": "2027-04-30",
-     "vol_x": 2.1
+     "vol_x": 2.4
     },
     {
      "mo": 24,
      "sh": 1369000.0,
      "pct": 10.43,
      "date": "2028-10-30",
-     "vol_x": 6.6
+     "vol_x": 7.6
     },
     {
      "mo": 30,
      "sh": 4805000.0,
      "pct": 36.59,
      "date": "2029-04-30",
-     "vol_x": 23.1
+     "vol_x": 26.7
     }
    ],
    "float0": 39.43
@@ -2719,14 +2661,14 @@
    "list_date": "2026-10-30",
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261019000182",
    "price_filed": 2000.0,
-   "avg_vol": 37073,
+   "avg_vol": 35351,
    "code": "0127E0",
    "listed": "2026-10-30",
    "open": 2810.0,
    "close1": 1872.0,
-   "cur": 1890.0,
+   "cur": 1885.0,
    "high": 2995.0,
-   "ret": -5.5,
+   "ret": -5.8,
    "open_ret": 40.5,
    "unlock": [],
    "float0": null
@@ -2799,14 +2741,14 @@
    "list_date": "2026-10-29",
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261016000158",
    "price_filed": 15300.0,
-   "avg_vol": 718209,
+   "avg_vol": 671631,
    "code": "0053F0",
    "listed": "2026-10-29",
    "open": 30350.0,
    "close1": 21500.0,
-   "cur": 22000.0,
+   "cur": 21350.0,
    "high": 34500.0,
-   "ret": 43.8,
+   "ret": 39.5,
    "open_ret": 98.4,
    "unlock": [
     {
@@ -2814,28 +2756,28 @@
      "sh": 1785498.0,
      "pct": 15.73,
      "date": "2026-11-29",
-     "vol_x": 2.5
+     "vol_x": 2.7
     },
     {
      "mo": 2,
      "sh": 1472535.0,
      "pct": 12.97,
      "date": "2026-12-29",
-     "vol_x": 2.1
+     "vol_x": 2.2
     },
     {
      "mo": 3,
      "sh": 1010267.0,
      "pct": 8.9,
      "date": "2027-01-29",
-     "vol_x": 1.4
+     "vol_x": 1.5
     },
     {
      "mo": 30,
      "sh": 3530940.0,
      "pct": 31.11,
      "date": "2029-04-29",
-     "vol_x": 4.9
+     "vol_x": 5.3
     }
    ],
    "float0": 31.29
@@ -2869,14 +2811,14 @@
    "list_date": "2026-10-27",
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261014000196",
    "price_filed": 2000.0,
-   "avg_vol": 35254,
+   "avg_vol": 33826,
    "code": "0205H0",
    "listed": "2026-10-27",
    "open": 4065.0,
    "close1": 1945.0,
-   "cur": 1881.0,
+   "cur": 1880.0,
    "high": 4160.0,
-   "ret": -5.9,
+   "ret": -6.0,
    "open_ret": 103.3,
    "unlock": [],
    "float0": null
@@ -2951,14 +2893,14 @@
    "list_date": "2026-10-23",
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261012000308",
    "price_filed": 18500.0,
-   "avg_vol": 183956,
+   "avg_vol": 171438,
    "code": "0015M0",
    "listed": "2026-10-23",
    "open": 32350.0,
    "close1": 25000.0,
-   "cur": 8520.0,
+   "cur": 8480.0,
    "high": 40750.0,
-   "ret": -53.9,
+   "ret": -54.2,
    "open_ret": 74.9,
    "unlock": [
     {
@@ -2966,42 +2908,42 @@
      "sh": 1018606.0,
      "pct": 6.67,
      "date": "2027-01-23",
-     "vol_x": 5.5
+     "vol_x": 5.9
     },
     {
      "mo": 6,
      "sh": 3814038.0,
      "pct": 24.96,
      "date": "2027-04-23",
-     "vol_x": 20.7
+     "vol_x": 22.2
     },
     {
      "mo": 8,
      "sh": 343660.0,
      "pct": 2.25,
      "date": "2027-06-23",
-     "vol_x": 1.9
+     "vol_x": 2.0
     },
     {
      "mo": 10,
      "sh": 343660.0,
      "pct": 2.25,
      "date": "2027-08-23",
-     "vol_x": 1.9
+     "vol_x": 2.0
     },
     {
      "mo": 12,
      "sh": 515489.0,
      "pct": 3.37,
      "date": "2027-10-23",
-     "vol_x": 2.8
+     "vol_x": 3.0
     },
     {
      "mo": 30,
      "sh": 6573765.0,
      "pct": 43.02,
      "date": "2029-04-23",
-     "vol_x": 35.7
+     "vol_x": 38.3
     }
    ],
    "float0": 15.12
@@ -3038,14 +2980,14 @@
    "list_date": "2026-10-22",
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261007000327",
    "price_filed": 7800.0,
-   "avg_vol": 525751,
+   "avg_vol": 483401,
    "code": "0013Y0",
    "listed": "2026-10-22",
    "open": 16000.0,
    "close1": 13320.0,
-   "cur": 4965.0,
+   "cur": 4855.0,
    "high": 19650.0,
-   "ret": -36.3,
+   "ret": -37.8,
    "open_ret": 105.1,
    "unlock": [],
    "float0": null
@@ -3115,14 +3057,14 @@
    "list_date": "2026-10-20",
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261006000447",
    "price_filed": 90500.0,
-   "avg_vol": 571972,
+   "avg_vol": 541108,
    "code": "0158S0",
    "listed": "2026-10-20",
    "open": 75700.0,
    "close1": 61500.0,
-   "cur": 52300.0,
+   "cur": 51600.0,
    "high": 101300.0,
-   "ret": -42.2,
+   "ret": -43.0,
    "open_ret": -16.4,
    "unlock": [
     {
@@ -3130,7 +3072,7 @@
      "sh": 1328151.0,
      "pct": 11.93,
      "date": "2026-11-20",
-     "vol_x": 2.3
+     "vol_x": 2.5
     },
     {
      "mo": 3,
@@ -3144,21 +3086,21 @@
      "sh": 1995635.0,
      "pct": 17.93,
      "date": "2027-04-20",
-     "vol_x": 3.5
+     "vol_x": 3.7
     },
     {
      "mo": 12,
      "sh": 1262912.0,
      "pct": 11.35,
      "date": "2027-10-20",
-     "vol_x": 2.2
+     "vol_x": 2.3
     },
     {
      "mo": 24,
      "sh": 4127252.0,
      "pct": 37.09,
      "date": "2028-10-20",
-     "vol_x": 7.2
+     "vol_x": 7.6
     }
    ],
    "float0": 20.77
@@ -3221,14 +3163,14 @@
    "list_date": "2026-10-15",
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260929000191",
    "price_filed": 12300.0,
-   "avg_vol": 369561,
+   "avg_vol": 402928,
    "code": "179880",
    "listed": "2026-10-15",
    "open": 27400.0,
    "close1": 17470.0,
-   "cur": 8930.0,
+   "cur": 10330.0,
    "high": 28800.0,
-   "ret": -27.4,
+   "ret": -16.0,
    "open_ret": 122.8,
    "unlock": [
     {
@@ -3250,14 +3192,14 @@
      "sh": 173880.0,
      "pct": 1.38,
      "date": "2027-10-15",
-     "vol_x": 0.5
+     "vol_x": 0.4
     },
     {
      "mo": 30,
      "sh": 7979440.0,
      "pct": 63.33,
      "date": "2029-04-15",
-     "vol_x": 21.6
+     "vol_x": 19.8
     }
    ],
    "float0": 34.5
@@ -3294,14 +3236,14 @@
    "list_date": "2026-10-01",
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260916000234",
    "price_filed": 19500.0,
-   "avg_vol": 601560,
+   "avg_vol": 618529,
    "code": "468670",
    "listed": "2026-10-01",
    "open": 61800.0,
    "close1": 30450.0,
-   "cur": 13130.0,
+   "cur": 12920.0,
    "high": 62100.0,
-   "ret": -32.7,
+   "ret": -33.7,
    "open_ret": 216.9,
    "unlock": [],
    "float0": null
@@ -3379,14 +3321,14 @@
    "list_date": "2026-09-30",
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260915000085",
    "price_filed": 14600.0,
-   "avg_vol": 201067,
+   "avg_vol": 195469,
    "code": "266690",
    "listed": "2026-09-30",
    "open": 27100.0,
    "close1": 17980.0,
-   "cur": 6100.0,
+   "cur": 6170.0,
    "high": 28700.0,
-   "ret": -58.2,
+   "ret": -57.7,
    "open_ret": 85.6,
    "unlock": [
     {
@@ -3401,21 +3343,21 @@
      "sh": 902078.0,
      "pct": 4.77,
      "date": "2026-11-30",
-     "vol_x": 4.5
+     "vol_x": 4.6
     },
     {
      "mo": 3,
      "sh": 324903.0,
      "pct": 1.72,
      "date": "2026-12-30",
-     "vol_x": 1.6
+     "vol_x": 1.7
     },
     {
      "mo": 6,
      "sh": 30000.0,
      "pct": 0.16,
      "date": "2027-03-30",
-     "vol_x": 0.1
+     "vol_x": 0.2
     },
     {
      "mo": 12,
@@ -3429,7 +3371,7 @@
      "sh": 9648204.0,
      "pct": 51.07,
      "date": "2029-09-30",
-     "vol_x": 48.0
+     "vol_x": 49.4
     }
    ],
    "float0": 40.11
@@ -3507,14 +3449,14 @@
    "list_date": "2026-09-29",
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260915000237",
    "price_filed": 10000.0,
-   "avg_vol": 220858,
+   "avg_vol": 213059,
    "code": "486510",
    "listed": "2026-09-29",
    "open": 21150.0,
    "close1": 18220.0,
-   "cur": 4760.0,
+   "cur": 4865.0,
    "high": 29750.0,
-   "ret": -52.4,
+   "ret": -51.4,
    "open_ret": 111.5,
    "unlock": [
     {
@@ -3522,7 +3464,7 @@
      "sh": 1913156.0,
      "pct": 9.74,
      "date": "2026-10-29",
-     "vol_x": 8.7
+     "vol_x": 9.0
     },
     {
      "mo": 3,
@@ -3550,21 +3492,21 @@
      "sh": 1576896.0,
      "pct": 8.03,
      "date": "2028-09-29",
-     "vol_x": 7.1
+     "vol_x": 7.4
     },
     {
      "mo": 36,
      "sh": 5525151.0,
      "pct": 28.12,
      "date": "2029-09-29",
-     "vol_x": 25.0
+     "vol_x": 25.9
     },
     {
      "mo": 48,
      "sh": 6095250.0,
      "pct": 31.03,
      "date": "2030-09-29",
-     "vol_x": 27.6
+     "vol_x": 28.6
     }
    ],
    "float0": 22.19
@@ -3603,14 +3545,14 @@
    "list_date": "2026-09-29",
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260914000379",
    "price_filed": 18000.0,
-   "avg_vol": 2735649,
+   "avg_vol": 2817349,
    "code": "0035S0",
    "listed": "2026-09-29",
    "open": 56000.0,
    "close1": 29900.0,
-   "cur": 25900.0,
+   "cur": 26700.0,
    "high": 60000.0,
-   "ret": 43.9,
+   "ret": 48.3,
    "open_ret": 211.1,
    "unlock": [],
    "float0": null
@@ -3647,14 +3589,14 @@
    "list_date": "2026-09-23",
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260911000209",
    "price_filed": 12000.0,
-   "avg_vol": 37856,
+   "avg_vol": 36715,
    "code": "0010S0",
    "listed": "2026-09-23",
    "open": 42750.0,
    "close1": 46300.0,
-   "cur": 5250.0,
+   "cur": 5220.0,
    "high": 48000.0,
-   "ret": -56.2,
+   "ret": -56.5,
    "open_ret": 256.2,
    "unlock": [],
    "float0": null
@@ -3688,7 +3630,7 @@
    "list_date": "2026-09-22",
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260909000276",
    "price_filed": 2000.0,
-   "avg_vol": 18056,
+   "avg_vol": 17435,
    "code": "0200G0",
    "listed": "2026-09-22",
    "open": 3415.0,
@@ -3729,14 +3671,14 @@
    "list_date": "2026-09-22",
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260908000181",
    "price_filed": 2000.0,
-   "avg_vol": 15560,
+   "avg_vol": 15014,
    "code": "0209J0",
    "listed": "2026-09-22",
    "open": 4000.0,
    "close1": 1914.0,
-   "cur": 1892.0,
+   "cur": 1889.0,
    "high": 4580.0,
-   "ret": -5.4,
+   "ret": -5.5,
    "open_ret": 100.0,
    "unlock": [],
    "float0": null
@@ -3809,14 +3751,14 @@
    "list_date": "2026-09-21",
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260909000307",
    "price_filed": 10000.0,
-   "avg_vol": 103347,
+   "avg_vol": 94410,
    "code": "0161M0",
    "listed": "2026-09-21",
    "open": 25250.0,
    "close1": 34300.0,
-   "cur": 5020.0,
+   "cur": 5030.0,
    "high": 40500.0,
-   "ret": -49.8,
+   "ret": -49.7,
    "open_ret": 152.5,
    "unlock": [
     {
@@ -3824,35 +3766,35 @@
      "sh": 1025700.0,
      "pct": 8.4,
      "date": "2026-10-21",
-     "vol_x": 9.9
+     "vol_x": 10.9
     },
     {
      "mo": 2,
      "sh": 1143690.0,
      "pct": 9.36,
      "date": "2026-11-21",
-     "vol_x": 11.1
+     "vol_x": 12.1
     },
     {
      "mo": 3,
      "sh": 1854375.0,
      "pct": 15.18,
      "date": "2026-12-21",
-     "vol_x": 17.9
+     "vol_x": 19.6
     },
     {
      "mo": 12,
      "sh": 101135.0,
      "pct": 0.83,
      "date": "2027-09-21",
-     "vol_x": 1.0
+     "vol_x": 1.1
     },
     {
      "mo": 36,
      "sh": 4595850.0,
      "pct": 37.62,
      "date": "2029-09-21",
-     "vol_x": 44.5
+     "vol_x": 48.7
     }
    ],
    "float0": 28.61
@@ -3886,14 +3828,14 @@
    "list_date": "2026-09-10",
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260828000881",
    "price_filed": 2000.0,
-   "avg_vol": 17944,
+   "avg_vol": 17586,
    "code": "0197V0",
    "listed": "2026-09-10",
    "open": 4000.0,
    "close1": 2075.0,
-   "cur": 1903.0,
+   "cur": 1902.0,
    "high": 5700.0,
-   "ret": -4.8,
+   "ret": -4.9,
    "open_ret": 100.0,
    "unlock": [],
    "float0": null
@@ -3971,14 +3913,14 @@
    "list_date": "2026-09-04",
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260825000417",
    "price_filed": 10000.0,
-   "avg_vol": 241928,
+   "avg_vol": 228081,
    "code": "386380",
    "listed": "2026-09-04",
    "open": 8500.0,
    "close1": 23500.0,
-   "cur": 6300.0,
+   "cur": 6440.0,
    "high": 39350.0,
-   "ret": -37.0,
+   "ret": -35.6,
    "open_ret": -15.0,
    "unlock": [
     {
@@ -3986,21 +3928,21 @@
      "sh": 4347203.0,
      "pct": 23.17,
      "date": "2026-10-04",
-     "vol_x": 18.0
+     "vol_x": 19.1
     },
     {
      "mo": 2,
      "sh": 905366.0,
      "pct": 4.83,
      "date": "2026-11-04",
-     "vol_x": 3.7
+     "vol_x": 4.0
     },
     {
      "mo": 3,
      "sh": 4167846.0,
      "pct": 22.21,
      "date": "2026-12-04",
-     "vol_x": 17.2
+     "vol_x": 18.3
     },
     {
      "mo": 6,
@@ -4014,14 +3956,14 @@
      "sh": 322062.0,
      "pct": 1.72,
      "date": "2027-09-04",
-     "vol_x": 1.3
+     "vol_x": 1.4
     },
     {
      "mo": 36,
      "sh": 3884322.0,
      "pct": 20.7,
      "date": "2029-09-04",
-     "vol_x": 16.1
+     "vol_x": 17.0
     }
    ],
    "float0": 27.26
@@ -4089,14 +4031,14 @@
    "list_date": "2026-08-25",
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260810000663",
    "price_filed": 23000.0,
-   "avg_vol": 37485,
+   "avg_vol": 36901,
    "code": "0155E0",
    "listed": "2026-08-25",
    "open": 20500.0,
    "close1": 13930.0,
-   "cur": 5610.0,
+   "cur": 5730.0,
    "high": 21400.0,
-   "ret": -75.6,
+   "ret": -75.1,
    "open_ret": -10.9,
    "unlock": [
     {
@@ -4104,7 +4046,7 @@
      "sh": 547017.0,
      "pct": 9.9,
      "date": "2026-09-25",
-     "vol_x": 14.6
+     "vol_x": 14.8
     },
     {
      "mo": 3,
@@ -4125,14 +4067,14 @@
      "sh": 283000.0,
      "pct": 5.12,
      "date": "2027-08-25",
-     "vol_x": 7.5
+     "vol_x": 7.7
     },
     {
      "mo": 36,
      "sh": 2459000.0,
      "pct": 44.49,
      "date": "2029-08-25",
-     "vol_x": 65.6
+     "vol_x": 66.6
     }
    ],
    "float0": 38.35
@@ -4205,14 +4147,14 @@
    "list_date": "2026-08-24",
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260811000060",
    "price_filed": 41200.0,
-   "avg_vol": 91765,
+   "avg_vol": 90108,
    "code": "417030",
    "listed": "2026-08-24",
    "open": 40500.0,
    "close1": 28650.0,
-   "cur": 8990.0,
+   "cur": 9080.0,
    "high": 42000.0,
-   "ret": -78.2,
+   "ret": -78.0,
    "open_ret": -1.7,
    "unlock": [
     {
@@ -4234,7 +4176,7 @@
      "sh": 658837.0,
      "pct": 68.0,
      "date": "2029-08-24",
-     "vol_x": 7.2
+     "vol_x": 7.3
     }
    ],
    "float0": 37.15
@@ -4294,14 +4236,14 @@
    "list_date": "2026-08-21",
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260810000682",
    "price_filed": 28400.0,
-   "avg_vol": 19185,
+   "avg_vol": 19001,
    "code": "282620",
    "listed": "2026-08-21",
    "open": 28000.0,
    "close1": 18580.0,
-   "cur": 11710.0,
+   "cur": 11850.0,
    "high": 29500.0,
-   "ret": -58.8,
+   "ret": -58.3,
    "open_ret": -1.4,
    "unlock": [
     {
@@ -4309,7 +4251,7 @@
      "sh": 546557.0,
      "pct": 9.33,
      "date": "2027-02-21",
-     "vol_x": 28.5
+     "vol_x": 28.8
     },
     {
      "mo": 12,
@@ -4323,7 +4265,7 @@
      "sh": 3380965.0,
      "pct": 57.69,
      "date": "2028-08-21",
-     "vol_x": 176.2
+     "vol_x": 177.9
     }
    ],
    "float0": 32.41
@@ -4396,14 +4338,14 @@
    "list_date": "2026-08-13",
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260803000165",
    "price_filed": 11000.0,
-   "avg_vol": 95382,
+   "avg_vol": 92711,
    "code": "487400",
    "listed": "2026-08-13",
    "open": 21000.0,
    "close1": 15380.0,
-   "cur": 4100.0,
+   "cur": 4130.0,
    "high": 24600.0,
-   "ret": -62.7,
+   "ret": -62.5,
    "open_ret": 90.9,
    "unlock": [
     {
@@ -4411,28 +4353,28 @@
      "sh": 1068407.0,
      "pct": 10.41,
      "date": "2026-09-13",
-     "vol_x": 11.2
+     "vol_x": 11.5
     },
     {
      "mo": 3,
      "sh": 183110.0,
      "pct": 1.78,
      "date": "2026-11-13",
-     "vol_x": 1.9
+     "vol_x": 2.0
     },
     {
      "mo": 12,
      "sh": 350736.0,
      "pct": 3.42,
      "date": "2027-08-13",
-     "vol_x": 3.7
+     "vol_x": 3.8
     },
     {
      "mo": 36,
      "sh": 5463761.0,
      "pct": 53.25,
      "date": "2029-08-13",
-     "vol_x": 57.3
+     "vol_x": 58.9
     }
    ],
    "float0": 30.03
@@ -4466,14 +4408,14 @@
    "list_date": "2026-08-12",
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260731000427",
    "price_filed": 5000.0,
-   "avg_vol": 104170,
+   "avg_vol": 102513,
    "code": "483350",
    "listed": "2026-08-12",
    "open": 6000.0,
    "close1": 5140.0,
-   "cur": 2215.0,
+   "cur": 2140.0,
    "high": 7360.0,
-   "ret": -68.4,
+   "ret": -69.4,
    "open_ret": -14.3,
    "unlock": [],
    "float0": null
@@ -4528,14 +4470,14 @@
    "list_date": "2026-07-24",
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260710000294",
    "price_filed": 21500.0,
-   "avg_vol": 24794,
+   "avg_vol": 24116,
    "code": "0156T0",
    "listed": "2026-07-24",
    "open": 21500.0,
    "close1": 14790.0,
-   "cur": 6450.0,
+   "cur": 6470.0,
    "high": 25550.0,
-   "ret": -70.0,
+   "ret": -69.9,
    "open_ret": 0.0,
    "unlock": [
     {
@@ -4543,14 +4485,14 @@
      "sh": 72161.0,
      "pct": 0.93,
      "date": "2027-07-24",
-     "vol_x": 2.9
+     "vol_x": 3.0
     },
     {
      "mo": 30,
      "sh": 5145000.0,
      "pct": 66.11,
      "date": "2029-01-24",
-     "vol_x": 207.5
+     "vol_x": 213.3
     }
    ],
    "float0": 32.96
@@ -4587,14 +4529,14 @@
    "list_date": "2026-07-13",
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260626000241",
    "price_filed": 20700.0,
-   "avg_vol": 111550,
+   "avg_vol": 112910,
    "code": "387690",
    "listed": "2026-07-13",
    "open": 30750.0,
    "close1": 22000.0,
-   "cur": 9010.0,
+   "cur": 9450.0,
    "high": 34650.0,
-   "ret": -56.5,
+   "ret": -54.3,
    "open_ret": 48.6,
    "unlock": [],
    "float0": null
@@ -4631,14 +4573,14 @@
    "list_date": "2026-07-06",
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260623000235",
    "price_filed": 10000.0,
-   "avg_vol": 167659,
+   "avg_vol": 166620,
    "code": "365660",
    "listed": "2026-07-06",
    "open": 16560.0,
    "close1": 9400.0,
-   "cur": 2280.0,
+   "cur": 2285.0,
    "high": 20300.0,
-   "ret": -77.2,
+   "ret": -77.1,
    "open_ret": 65.6,
    "unlock": [],
    "float0": null
@@ -4675,14 +4617,14 @@
    "list_date": "2026-07-01",
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260622000382",
    "price_filed": 8000.0,
-   "avg_vol": 2759096,
+   "avg_vol": 2863833,
    "code": "0039P0",
    "listed": "2026-07-01",
    "open": 22250.0,
    "close1": 10080.0,
-   "cur": 10840.0,
+   "cur": 12600.0,
    "high": 22500.0,
-   "ret": 35.5,
+   "ret": 57.5,
    "open_ret": 178.1,
    "unlock": [],
    "float0": null
@@ -4716,12 +4658,12 @@
    "list_date": "2026-06-30",
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260619000190",
    "price_filed": 2000.0,
-   "avg_vol": 15461,
+   "avg_vol": 15395,
    "code": "0164H0",
    "listed": "2026-06-30",
    "open": 4090.0,
    "close1": 1941.0,
-   "cur": 1922.0,
+   "cur": 1921.0,
    "high": 5000.0,
    "ret": -3.9,
    "open_ret": 104.5,
@@ -4796,14 +4738,14 @@
    "list_date": "2026-06-30",
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260617000168",
    "price_filed": 12000.0,
-   "avg_vol": 149700,
+   "avg_vol": 148351,
    "code": "475040",
    "listed": "2026-06-30",
    "open": 11020.0,
    "close1": 7200.0,
-   "cur": 2315.0,
+   "cur": 2345.0,
    "high": 11080.0,
-   "ret": -80.7,
+   "ret": -80.5,
    "open_ret": -8.2,
    "unlock": [
     {
@@ -4825,14 +4767,14 @@
      "sh": 707030.0,
      "pct": 1.33,
      "date": "2027-06-30",
-     "vol_x": 4.7
+     "vol_x": 4.8
     },
     {
      "mo": 36,
      "sh": 26382611.0,
      "pct": 49.48,
      "date": "2029-06-30",
-     "vol_x": 176.2
+     "vol_x": 177.8
     }
    ],
    "float0": 48.91
@@ -4869,14 +4811,14 @@
    "list_date": "2026-06-29",
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260616000249",
    "price_filed": 12500.0,
-   "avg_vol": 66112,
+   "avg_vol": 64841,
    "code": "153890",
    "listed": "2026-06-29",
    "open": 35350.0,
    "close1": 17530.0,
-   "cur": 6750.0,
+   "cur": 6790.0,
    "high": 42500.0,
-   "ret": -46.0,
+   "ret": -45.7,
    "open_ret": 182.8,
    "unlock": [],
    "float0": null
@@ -4910,14 +4852,14 @@
    "list_date": "2026-06-19",
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260608000163",
    "price_filed": 2000.0,
-   "avg_vol": 11339,
+   "avg_vol": 11295,
    "code": "0165X0",
    "listed": "2026-06-19",
    "open": 3905.0,
    "close1": 1970.0,
-   "cur": 1925.0,
+   "cur": 1924.0,
    "high": 5570.0,
-   "ret": -3.7,
+   "ret": -3.8,
    "open_ret": 95.2,
    "unlock": [],
    "float0": null
