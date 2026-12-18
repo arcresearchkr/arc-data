@@ -280,6 +280,7 @@ function render(){
  }
  // YoY 증감률 (손익 5개 항목 밑칸). 연간은 전년, 분기는 전년 같은 분기, 누적 열은 전년 같은 기간 누적 대비
  var YOY={rev:1,gp:1,op:1,ni:1,ni_own:1},yoy={},lag=mode==='a'?1:4;
+ var MG={gp:1,op:1,ni:1,ni_own:1};
  var P0=mode==='a'&&D.a&&D.a.p0||{};   // 12/6: 첫해(2015) 증가율은 2015 사업보고서의 2014년(전기) 숫자로
  Object.keys(YOY).forEach(function(k){var a=o[k];if(!a)return;yoy[k]=a.map(function(x,i){return yv(x,ytd&&i===n-1?ytd.prev[k]:(i<lag?(i===0&&P0[k]!=null?P0[k]:null):a[i-lag]),k!=='rev')})});
  if(mode==='q'&&!showAll)st=Math.max(0,n-12);
@@ -297,6 +298,8 @@ function render(){
    for(var i=st;i<n;i++){var x=a[i];body+='<td'+((typeof x==='number'&&x<0)||x==='적전'||x==='적지'||x==='적자'?' class="neg"':'')+'>'+(keep&&(x==null||x==='')?'<span class="na">-</span>':fmtU(x,r[3]||''))+'</td>'}
    body+='</tr>';
    if(yoy[r[0]]&&r[5]){body+='<tr class="yoy"><td class="l">YoY %</td>';for(var i=st;i<n;i++){var v=yoy[r[0]][i];body+='<td'+(typeof v==='number'&&v<0||v==='적전'||v==='적지'?' class="neg"':'')+'>'+(typeof v==='number'?(v>0?'+':'')+v.toFixed(1):(v||''))+'</td>'}body+='</tr>'}
+   // 12/18 BK: 매출총이익, 영업이익, 순이익, 지배주주 순이익은 YoY 밑칸에 이익률(매출액 대비)
+   if(MG[r[0]]&&r[5]&&o.rev){body+='<tr class="yoy"><td class="l">이익률 %</td>';for(var i=st;i<n;i++){var x=a[i],rv=o.rev[i],v=(typeof x==='number'&&typeof rv==='number'&&rv>0)?x/rv*100:null;body+='<td'+(v!=null&&v<0?' class="neg"':'')+'>'+(v==null?'':v.toFixed(1))+'</td>'}body+='</tr>'}
   });
   if(!body)return'';
   return'<div class="th3"><h3>'+title+'</h3>'+(extra||'')+'</div><div class="tw"><table style="table-layout:fixed;width:'+(W1+nc*WC)+'px">'+thead(unit)+'<tbody>'+body+'</tbody></table></div>';
