@@ -3,7 +3,8 @@ html,body{margin:0;background:#fff;-webkit-text-size-adjust:100%}
 body{padding-top:calc(52px + env(safe-area-inset-top));padding-bottom:env(safe-area-inset-bottom)}
 #app-bar{position:fixed;left:0;right:0;top:0;z-index:50;background:#25282d;color:#fff;padding-top:env(safe-area-inset-top)}
 #app-bar .r{height:52px;max-width:1100px;margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:10px;font-family:Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif}
-#app-bar b{font-size:17px;font-weight:700;letter-spacing:-.2px}#app-bar b i{font-style:normal;color:#9fd02e}
+#app-bar b{font-size:17px;font-weight:700;letter-spacing:-.2px;white-space:nowrap}#app-bar b i{font-style:normal;color:#9fd02e}#app-bar b u{text-decoration:none}
+@media(max-width:430px){#app-bar b u{display:none}#app-bar .r{gap:6px;padding:0 12px}}
 #app-bar span{flex:1}
 #app-bar button{background:none;border:0;color:#fff;font:inherit;font-size:14px;padding:8px 10px;border-radius:8px;cursor:pointer}
 #app-bar button#app-star{font-size:22px;line-height:1;padding:6px 8px}
@@ -22,7 +23,53 @@ body{padding-top:calc(52px + env(safe-area-inset-top));padding-bottom:env(safe-a
 #app-off{display:none;background:#fff4e5;color:#8a5a00;font-size:13px;padding:8px 16px;text-align:center;font-family:Pretendard,'Malgun Gothic',sans-serif}
 #app-ios{display:none;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;background:#25282d;color:#fff;border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.5;box-shadow:0 6px 24px rgba(0,0,0,.25);font-family:Pretendard,'Apple SD Gothic Neo',sans-serif}
 #app-ios button{float:right;background:none;border:0;color:#9fd02e;font:inherit;font-weight:700;padding:0 0 0 12px}
-</style></head><body><div id="app-bar"><div class="r"><b><i>ARC</i> 기업정보</b><span></span><button type="button" id="app-inst" style="display:none">앱 설치</button><button type="button" id="app-star" aria-label="즐겨찾기 추가">☆</button><button type="button" id="app-home" aria-label="검색">검색</button></div></div><div id="app-off">인터넷 연결이 없습니다. 전에 열어 본 회사만 보입니다.</div><script>
+
+#app-bar button#app-scr.on{color:#9fd02e}
+#scr{position:fixed;left:0;right:0;bottom:0;top:calc(52px + env(safe-area-inset-top));z-index:40;background:#fff;overflow-y:auto;-webkit-overflow-scrolling:touch;font-family:Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#1a2a3a}
+#scr[hidden]{display:none}
+#scr .in{max-width:1100px;margin:0 auto;padding:18px 16px calc(48px + env(safe-area-inset-bottom))}
+#scr h2{font-size:20px;margin:0 0 4px;letter-spacing:-.3px}
+#scr .dt{font-size:12.5px;color:#8a94a0;margin-bottom:14px;line-height:1.5}
+#scr .pre{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+#scr .pre::-webkit-scrollbar{display:none}
+#scr .pre a{flex:none;font-size:13.5px;background:#f3f5f7;border-radius:999px;padding:7px 13px;white-space:nowrap;cursor:pointer;user-select:none}
+#scr .pre a.s{background:#eef7d6}
+#scr .pre a i{font-style:normal;margin-left:8px;color:#8a94a0;padding:0 2px}
+#scr .opt{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px;font-size:14px}
+#scr .seg{display:inline-flex;border:1px solid #d9dee4;border-radius:8px;overflow:hidden}
+#scr .seg button{background:#fff;border:0;font:inherit;padding:7px 14px;cursor:pointer;color:#1a2a3a}
+#scr .seg button.on{background:#25282d;color:#fff}
+#scr .opt label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+#scr .cd{display:flex;align-items:center;justify-content:space-between;gap:8px 10px;padding:10px 0;border-top:1px solid #eef0f3;flex-wrap:wrap}
+#scr .cd b{font-size:14.5px;font-weight:600;flex:1 1 170px}
+#scr .cd div{display:flex;align-items:center;gap:6px}
+#scr .cd input{width:82px;font:inherit;font-size:16px;padding:7px 8px;border:1px solid #d9dee4;border-radius:8px;text-align:right;background:#fff;color:inherit;-moz-appearance:textfield}
+#scr .cd input::-webkit-outer-spin-button,#scr .cd input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+#scr .cd i{font-style:normal;color:#8a94a0}
+#scr .cd em{font-style:normal;font-size:12.5px;color:#8a94a0;min-width:26px}
+#scr .cd span{font-size:13px;color:#5a6672}
+#scr .cd .x{background:none;border:0;font-size:20px;line-height:1;color:#a0a8b1;padding:4px 6px;cursor:pointer}
+#scr .emp{font-size:14px;color:#8a94a0;padding:14px 0;border-top:1px solid #eef0f3;margin:0}
+#scr .add{display:flex;gap:8px;flex-wrap:wrap;padding:12px 0 4px;border-top:1px solid #eef0f3}
+#scr .add select{flex:1 1 200px;font:inherit;font-size:16px;padding:9px 10px;border:1px solid #25282d;border-radius:8px;background:#fff;color:#1a2a3a;max-width:100%}
+#scr .add button{font:inherit;font-size:14px;padding:9px 14px;border:1px solid #d9dee4;border-radius:8px;background:#fff;color:#1a2a3a;cursor:pointer}
+#scr .cnt{font-size:14px;font-weight:600;margin:18px 0 6px}
+#scr .cnt small{font-weight:400;color:#8a94a0;font-size:12.5px;margin-left:6px}
+#scr .tw{overflow-x:auto;margin:0 -16px;padding:0 16px}
+#scr table{border-collapse:collapse;width:100%;font-size:13.5px;white-space:nowrap}
+#scr th{font-weight:600;font-size:12px;color:#5a6672;text-align:right;padding:8px;border-bottom:1px solid #d9dee4;cursor:pointer;white-space:normal;min-width:62px;max-width:110px;vertical-align:bottom;line-height:1.35;user-select:none}
+#scr th.on{color:#1a2a3a}
+#scr th:first-child,#scr td:first-child{text-align:left;position:sticky;left:0;background:#fff;min-width:118px;max-width:150px;padding-left:0}
+#scr td{padding:9px 8px;border-bottom:1px solid #f0f2f4;text-align:right;font-variant-numeric:tabular-nums}
+#scr td.nm b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis}
+#scr td.nm small{color:#8a94a0;font-size:11.5px;display:block;overflow:hidden;text-overflow:ellipsis}
+#scr tbody tr{cursor:pointer}
+#scr tbody tr:active td{background:#f6f8fa}
+#scr .neg{color:#c0392b}
+#scr .na{color:#c3c9d0}
+#scr #scr-more{display:block;width:100%;margin-top:12px;font:inherit;font-size:14px;padding:11px;border:1px solid #d9dee4;border-radius:8px;background:#fff;color:#1a2a3a;cursor:pointer}
+#scr .note{font-size:12px;color:#8a94a0;line-height:1.6;margin-top:22px}
+</style></head><body><div id="app-bar"><div class="r"><b><i>ARC</i><u> 기업정보</u></b><span></span><button type="button" id="app-inst" style="display:none">앱 설치</button><button type="button" id="app-star" aria-label="즐겨찾기 추가">☆</button><button type="button" id="app-scr">조건검색</button><button type="button" id="app-home" aria-label="검색">검색</button></div></div><div id="app-off">인터넷 연결이 없습니다. 전에 열어 본 회사만 보입니다.</div><script>
 (function(){
 var K='arcapp.v1',S;try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){S={}}
 S.fav=S.fav||[];S.rec=S.rec||[];var cur=null;
@@ -821,4 +868,136 @@ window.ARCAPP.go=open;loadIdx().then(function(ix){IDX=ix;IDX.latest=ix.reduce(fu
   fit();window.addEventListener('load',fit);window.addEventListener('resize',fit);setTimeout(fit,800);setTimeout(fit,2000);
 })();
 </script>
-<div id="app-ios"><button type="button" id="app-iosx">닫기</button>아이폰은 아래 공유 버튼을 누른 뒤 "홈 화면에 추가"를 고르면 앱으로 설치됩니다.</div></body></html>
+<div id="scr" hidden><div class="in"><h2>조건검색</h2><div class="dt" id="scr-d"></div><div class="pre" id="scr-pre"></div><div class="opt"><div class="seg" id="scr-mkt"><button type="button" data-m="">전체</button><button type="button" data-m="코스피">코스피</button><button type="button" data-m="코스닥">코스닥</button></div><label><input type="checkbox" id="scr-nofin"> 금융사 제외</label></div><div id="scr-conds"></div><div class="add"><select id="scr-add" aria-label="조건 추가"></select><button type="button" id="scr-save">조건 저장</button><button type="button" id="scr-reset">초기화</button></div><div class="cnt" id="scr-cnt"></div><div class="tw"><table id="scr-t"></table></div><button type="button" id="scr-more" hidden>더 보기</button><p class="note">금액 단위는 억원이며 재무 숫자는 회사별 최근 공시 분기 기준(연결 우선)입니다. 계산할 수 없는 칸(적자 회사의 PER 등)은 빈칸으로 두고, 그 항목에 범위를 넣으면 검색에서 빠집니다. 배당수익률은 최근 사업연도 주당배당금을 현재 주가로 나눈 값입니다. 주가 지표는 수정주가 기준이며 거래대금은 종가와 거래량으로 계산한 근사치입니다. <span id="scr-cnote">컨센서스는 증권사 추정치 평균이며 주 1회 갱신됩니다. </span>조건에 맞는 회사를 걸러 주는 도구이며 매수나 매도 의견이 아닙니다.</p></div></div><script>
+(function(){
+var BASE='https://raw.githubusercontent.com/arcresearchkr/arc-data/main/',K='arcapp.scr.v1',ST;try{ST=JSON.parse(localStorage.getItem(K))||{}}catch(e){ST={}}
+ST.conds=ST.conds||[];ST.mkt=ST.mkt||'';ST.saved=ST.saved||[];ST.sort=ST.sort||['mc',-1];ST.nofin=ST.nofin?1:0;
+function save(){try{localStorage.setItem(K,JSON.stringify(ST))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function $(id){return document.getElementById(id)}
+var G=[
+['규모와 거래',[['mc','시가총액','억'],['px','주가','원'],['val','거래대금(당일)','억'],['val20','거래대금(20일 평균)','억'],['vr','거래량 배율(20일 평균 대비)','배']]],
+['밸류에이션',[['per','PER(최근 4분기)','배'],['por','시총/영업이익(최근 4분기)','배'],['pbr','PBR','배'],['psr','PSR','배'],['dy','배당수익률','%']]],
+['성장: 최근 분기',[['rev_gq','분기 매출 증가율(전년 동기)','%'],['op_gq','분기 영업이익 증가율(전년 동기)','%'],['ni_gq','분기 순이익 증가율(전년 동기)','%'],['rev_gqq','분기 매출 증가율(전 분기)','%'],['op_gqq','분기 영업이익 증가율(전 분기)','%'],['opm_dq','분기 영업이익률 변화(전년 동기)','%p'],['turn_q','분기 영업이익 흑자 전환','f']]],
+['성장: 최근 4분기 합계',[['rev_gt','매출 증가율(4분기 합)','%'],['op_gt','영업이익 증가율(4분기 합)','%'],['ni_gt','순이익 증가율(4분기 합)','%'],['turn_t','영업이익 흑자 전환(4분기 합)','f']]],
+['성장: 연간',[['rev_ga','매출 증가율(최근 사업연도)','%'],['op_ga','영업이익 증가율(최근 사업연도)','%'],['rev_c3','매출 3년 연평균 성장률','%']]],
+['수익성',[['gpm_t','매출총이익률','%'],['opm_t','영업이익률','%'],['npm_t','순이익률','%'],['opm_q','영업이익률(최근 분기)','%'],['roe','ROE','%'],['op_pos_n','연속 영업흑자 분기 수','분기']]],
+['실적 규모',[['rev_t','매출(최근 4분기)','억'],['op_t','영업이익(최근 4분기)','억'],['ni_t','순이익(최근 4분기)','억'],['rev_q','매출(최근 분기)','억'],['op_q','영업이익(최근 분기)','억']]],
+['재무 안정성',[['debt_r','부채비율','%'],['cur_r','유동비율','%'],['ncash','순현금','억'],['ncash_mc','순현금/시가총액','%']]],
+['지분',[['mx','최대주주 측 지분율','%'],['n5','5% 이상 주주 수','명']]],
+['주가 수익률',[['r1','1일 수익률','%'],['r5','1주 수익률(5일)','%'],['r20','1개월 수익률(20일)','%'],['r60','3개월 수익률(60일)','%'],['r120','6개월 수익률(120일)','%'],['r250','1년 수익률(250일)','%']]],
+['주가 위치',[['h52','52주 고가 대비','%'],['l52','52주 저가 대비','%'],['d5','5일선 대비','%'],['d20','20일선 대비','%'],['d60','60일선 대비','%'],['d120','120일선 대비','%'],['rsi','RSI(14일)',''],['nh','52주 신고가(종가)','f'],['nh20','20일 신고가(종가)','f'],['arr','이동평균 정배열(5>20>60>120일)','f']]],
+['컨센서스',[['fper','PER(올해 추정)','배'],['e_op_g','영업이익 증가율(올해 추정)','%'],['e_rev_g','매출 증가율(올해 추정)','%'],['e_opm','영업이익률(올해 추정)','%'],['e_op_w4','영업이익 추정치 변화(4주)','%'],['e_op_w1','영업이익 추정치 변화(1주)','%'],['eq_op_g','이번 분기 영업이익 추정 증가율(전년 동기)','%'],['tp_up','목표주가 괴리율','%'],['tp_w4','목표주가 변화(4주)','%'],['rec','투자의견 점수(5점 만점)','점'],['e_op','영업이익(올해 추정)','억'],['e_rev','매출(올해 추정)','억']]]
+];
+var PRE=[
+['저PER 성장',[['per',0,10],['op_gt',20,null],['mc',500,null]]],
+['분기 흑자 전환',[['turn_q'],['mc',300,null]]],
+['실적 급증',[['rev_gq',30,null],['op_gq',50,null],['mc',500,null]]],
+['52주 신고가',[['nh'],['val',10,null]]],
+['정배열과 거래 급증',[['arr'],['vr',2,null],['val',10,null]]],
+['순현금 저PBR',[['ncash_mc',30,null],['pbr',null,0.7],['op_t',0,null]]],
+['고배당',[['dy',5,null],['mc',500,null]]],
+['컨센 상향',[['e_op_w4',5,null]],1],
+['목표주가 괴리',[['tp_up',30,null],['e_op_g',0,null]],1]
+];
+var F={},CONS={};
+G.forEach(function(g,gi){g[1].forEach(function(f){F[f[0]]={k:f[0],l:f[1],u:f[2]};if(gi===G.length-1)CONS[f[0]]=1})});
+var ROWS=null,META={},hasCons=false,RES=[],shown=100,loading=false,sy=0,tm=null;
+function lab(k){var l=F[k].l;return META.year?l.replace('올해',META.year+'년'):l}
+function ok(k){return F[k]&&(hasCons||!CONS[k])}
+function md(d){return d?(+d.slice(5,7))+'/'+(+d.slice(8,10)):''}
+function load(){
+ if(ROWS||loading)return;loading=true;$('scr-cnt').textContent='자료를 불러오는 중입니다';
+ fetch(BASE+'scr.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(s){
+  return fetch(BASE+'scr_cons.json').then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(function(c){
+   var C=s.cols;ROWS=s.rows.map(function(r){var o={};for(var i=0;i<C.length;i++)o[C[i]]=r[i];return o});
+   META={d:s.d,px_ok:s.px_ok};
+   if(c&&c.rows&&c.cols){hasCons=true;META.cd=c.d;META.year=c.year;var m={};
+    c.rows.forEach(function(r){var o={};for(var i=1;i<c.cols.length;i++)o[c.cols[i]]=r[i];m[r[0]]=o});
+    ROWS.forEach(function(o){var x=m[o.c];if(x)for(var k in x)o[k]=x[k]})}
+   loading=false;drawAll()})
+ }).catch(function(){loading=false;$('scr-cnt').textContent='조건검색 자료를 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 다시 열어 주세요.'});
+}
+function drawAll(){
+ $('scr-d').textContent='기준: 주가 '+md(META.d)+' 종가'+(META.px_ok?'':' (주가 지표는 아직 갱신 전)')+(hasCons?', 컨센서스 '+md(META.cd)+' ('+META.year+'년 추정)':'');
+ $('scr-cnote').style.display=hasCons?'':'none';
+ var h='<option value="">+ 조건 추가</option>';
+ G.forEach(function(g,gi){if(gi===G.length-1&&!hasCons)return;h+='<optgroup label="'+esc(g[0])+'">'+g[1].map(function(f){return'<option value="'+f[0]+'">'+esc(lab(f[0]))+'</option>'}).join('')+'</optgroup>'});
+ $('scr-add').innerHTML=h;
+ $('scr-nofin').checked=!!ST.nofin;
+ drawPre();drawMkt();drawConds();run();
+}
+function drawPre(){
+ var h='';PRE.forEach(function(p,i){if(p[2]&&!hasCons)return;h+='<a data-p="'+i+'">'+esc(p[0])+'</a>'});
+ ST.saved.forEach(function(p,i){h+='<a class="s" data-s="'+i+'">'+esc(p.n)+'<i data-x="'+i+'" aria-label="삭제">×</i></a>'});
+ $('scr-pre').innerHTML=h;
+}
+function drawMkt(){[].forEach.call($('scr-mkt').children,function(b){b.className=b.getAttribute('data-m')===ST.mkt?'on':''})}
+function drawConds(){
+ $('scr-conds').innerHTML=ST.conds.map(function(c,i){if(!ok(c[0]))return'';var f=F[c[0]];
+  if(f.u==='f')return'<div class="cd" data-i="'+i+'"><b>'+esc(lab(c[0]))+'</b><div><span>해당하는 회사만</span><button type="button" class="x" aria-label="조건 삭제">×</button></div></div>';
+  return'<div class="cd" data-i="'+i+'"><b>'+esc(lab(c[0]))+'</b><div><input type="number" step="any" placeholder="이상" data-j="1" aria-label="'+esc(lab(c[0]))+' 이상" value="'+(c[1]==null?'':c[1])+'"><i>~</i><input type="number" step="any" placeholder="이하" data-j="2" aria-label="'+esc(lab(c[0]))+' 이하" value="'+(c[2]==null?'':c[2])+'"><em>'+f.u+'</em><button type="button" class="x" aria-label="조건 삭제">×</button></div></div>'}).join('')
+  ||'<p class="emp">위의 추천 조건을 누르거나, 아래에서 조건을 추가해 주세요.</p>';
+}
+function fmt(k,v){
+ if(v==null)return'<span class="na">-</span>';var u=F[k].u,s;
+ if(u==='억')s=Math.abs(v)>=10000?(v/10000).toFixed(1)+'조':Math.round(v).toLocaleString('ko-KR');
+ else if(u==='원'||u==='명'||u==='분기')s=Math.round(v).toLocaleString('ko-KR');
+ else if(u==='배')s=Math.abs(v)>=100?Math.round(v).toLocaleString('ko-KR'):v.toFixed(k==='pbr'||k==='psr'||k==='vr'?2:1);
+ else if(u==='점')s=v.toFixed(2);
+ else if(k==='rsi')s=String(Math.round(v));
+ else s=Math.abs(v)>=1000?Math.round(v).toLocaleString('ko-KR'):v.toFixed(1);
+ return v<0?'<span class="neg">'+s+'</span>':s;
+}
+function run(){
+ if(!ROWS)return;
+ var cs=ST.conds.filter(function(c){return ok(c[0])});
+ RES=ROWS.filter(function(r){
+  if(ST.mkt&&r.m!==ST.mkt)return false;if(ST.nofin&&r.fin)return false;
+  for(var i=0;i<cs.length;i++){var c=cs[i],v=r[c[0]];
+   if(F[c[0]].u==='f'){if(v!==1)return false;continue}
+   if(c[1]==null&&c[2]==null)continue;
+   if(v==null)return false;if(c[1]!=null&&v<c[1])return false;if(c[2]!=null&&v>c[2])return false}
+  return true});
+ var sk=ST.sort[0],sd=ST.sort[1];if(sk!=='n'&&!ok(sk)){sk='mc';sd=-1}
+ RES.sort(function(a,b){var x=a[sk],y=b[sk];if(x==null&&y==null)return b.mc-a.mc;if(x==null)return 1;if(y==null)return-1;if(sk==='n')return x<y?-sd:x>y?sd:0;return(x-y)*sd||(b.mc||0)-(a.mc||0)});
+ shown=100;table();
+}
+function table(){
+ var cols=['px','r1','mc'];
+ ST.conds.forEach(function(c){if(ok(c[0])&&F[c[0]].u!=='f'&&cols.indexOf(c[0])<0)cols.push(c[0])});
+ var sk=ST.sort[0];if(sk!=='n'&&ok(sk)&&F[sk].u!=='f'&&cols.indexOf(sk)<0)cols.push(sk);
+ var ar=function(k){return ST.sort[0]===k?(ST.sort[1]>0?' ▲':' ▼'):''};
+ var h='<thead><tr><th data-k="n"'+(sk==='n'?' class="on"':'')+'>종목'+ar('n')+'</th>'+cols.map(function(k){return'<th data-k="'+k+'"'+(sk===k?' class="on"':'')+'>'+esc(lab(k))+(F[k].u&&F[k].u!=='f'?' ('+F[k].u+')':'')+ar(k)+'</th>'}).join('')+'</tr></thead><tbody>';
+ RES.slice(0,shown).forEach(function(r){h+='<tr data-c="'+r.c+'"><td class="nm"><b>'+esc(r.n)+'</b><small>'+esc((r.m||'')+' '+(r.s||''))+'</small></td>'+cols.map(function(k){return'<td>'+fmt(k,r[k])+'</td>'}).join('')+'</tr>'});
+ $('scr-t').innerHTML=h+'</tbody>';
+ $('scr-cnt').innerHTML='조건에 맞는 회사 '+RES.length.toLocaleString('ko-KR')+'개<small>전체 '+ROWS.length.toLocaleString('ko-KR')+'개 중'+(RES.length>shown?', '+shown+'개 표시':'')+'</small>';
+ $('scr-more').hidden=RES.length<=shown;
+}
+function openP(){var p=$('scr');if(!p.hidden)return;p.hidden=false;document.body.style.overflow='hidden';$('app-scr').className='on';load();p.scrollTop=sy;try{history.pushState({scr:1},'')}catch(e){}}
+function closeP(back){var p=$('scr');if(p.hidden)return;sy=p.scrollTop;p.hidden=true;document.body.style.overflow='';$('app-scr').className='';if(back){try{if(history.state&&history.state.scr)history.back()}catch(e){}}}
+window.addEventListener('popstate',function(){closeP(false)});
+document.addEventListener('DOMContentLoaded',function(){
+ $('app-scr').onclick=function(){$('scr').hidden?openP():closeP(true)};
+ $('app-home').addEventListener('click',function(){closeP(true)},true);
+ $('scr-pre').addEventListener('click',function(e){
+  var x=e.target.getAttribute('data-x');
+  if(x!=null){if(confirm('저장한 조건 "'+ST.saved[+x].n+'"을 지울까요?')){ST.saved.splice(+x,1);save();drawPre()}return}
+  var a=e.target.closest('a');if(!a)return;var p;
+  if(a.hasAttribute('data-p'))p=PRE[+a.getAttribute('data-p')][1];else{var sv=ST.saved[+a.getAttribute('data-s')];p=sv.c;ST.mkt=sv.m||'';ST.nofin=sv.f?1:0;$('scr-nofin').checked=!!ST.nofin;drawMkt()}
+  ST.conds=JSON.parse(JSON.stringify(p)).map(function(c){return[c[0],c[1]==null?null:c[1],c[2]==null?null:c[2]]});ST.sort=['mc',-1];save();drawConds();run()});
+ $('scr-mkt').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;ST.mkt=b.getAttribute('data-m');save();drawMkt();run()});
+ $('scr-nofin').addEventListener('change',function(){ST.nofin=this.checked?1:0;save();run()});
+ $('scr-add').addEventListener('change',function(){var k=this.value;this.value='';if(!k||!F[k])return;ST.conds.push([k,null,null]);save();drawConds();run();var d=$('scr-conds').lastElementChild,i=d&&d.querySelector('input');if(i)i.focus()});
+ $('scr-conds').addEventListener('input',function(e){var d=e.target.closest('.cd');if(!d||!e.target.getAttribute('data-j'))return;var c=ST.conds[+d.getAttribute('data-i')],v=parseFloat(e.target.value);c[+e.target.getAttribute('data-j')]=isNaN(v)?null:v;save();clearTimeout(tm);tm=setTimeout(run,250)});
+ $('scr-conds').addEventListener('click',function(e){if(!e.target.classList.contains('x'))return;ST.conds.splice(+e.target.closest('.cd').getAttribute('data-i'),1);save();drawConds();run()});
+ $('scr-reset').onclick=function(){ST.conds=[];ST.mkt='';ST.nofin=0;ST.sort=['mc',-1];save();$('scr-nofin').checked=false;drawMkt();drawConds();run()};
+ $('scr-save').onclick=function(){if(!ST.conds.length){alert('저장할 조건이 없습니다.');return}var n=prompt('저장할 조건의 이름을 적어 주세요.');if(!n)return;ST.saved.push({n:n.slice(0,20),c:ST.conds,m:ST.mkt,f:ST.nofin});save();drawPre()};
+ $('scr-more').onclick=function(){shown+=100;table()};
+ $('scr-t').addEventListener('click',function(e){
+  var th=e.target.closest('th');if(th){var k=th.getAttribute('data-k');ST.sort=ST.sort[0]===k?[k,-ST.sort[1]]:[k,k==='n'?1:-1];save();var s=shown;run();shown=s;table();return}
+  var tr=e.target.closest('tr[data-c]');if(!tr)return;var c=tr.getAttribute('data-c'),q=$('fs-q');
+  closeP(false);if(q)q.value=tr.querySelector('b').textContent;if(window.ARCAPP&&ARCAPP.go)ARCAPP.go(c)});
+});
+})();
+</script><div id="app-ios"><button type="button" id="app-iosx">닫기</button>아이폰은 아래 공유 버튼을 누른 뒤 "홈 화면에 추가"를 고르면 앱으로 설치됩니다.</div></body></html>
